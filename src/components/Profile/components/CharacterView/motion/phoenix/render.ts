@@ -111,11 +111,11 @@ export function renderPhoenix(svg: SVGSVGElement) {
   wingR.appendChild(part(`${dir}/wingR.png`));
   root.appendChild(wingR);
 
-  root.appendChild(barbell('barbellBack', `${sharedDir}/barbell-long.png`));
+  root.appendChild(barbell('barbellBack', `${sharedDir}/barbell.png`));
   const body = part(`${dir}/body.png`);
   body.setAttribute('id', 'body');
   root.appendChild(body);
-  root.appendChild(barbell('barbellFront', `${sharedDir}/barbell-long.png`));
+  root.appendChild(barbell('barbellFront', `${sharedDir}/barbell.png`));
 
   renderFlame(svg, root);
   svg.appendChild(root);

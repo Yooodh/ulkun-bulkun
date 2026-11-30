@@ -118,13 +118,13 @@ export function renderCombchick(svg: SVGSVGElement) {
   svg.appendChild(legs);
 
   const root = el('g', { id: 'root' }) as SVGGElement;
-  root.appendChild(barbell('barbellBack', `${sharedDir}/barbell-long.png`));
+  root.appendChild(barbell('barbellBack', `${sharedDir}/barbell.png`));
 
   const body = part(`${dir}/body.png`);
   body.setAttribute('id', 'body');
   body.setAttribute('transform', 'translate(12, -11) scale(0.965, 0.897)');
   root.appendChild(body);
-  root.appendChild(barbell('barbellFront', `${sharedDir}/barbell-long.png`));
+  root.appendChild(barbell('barbellFront', `${sharedDir}/barbell.png`));
 
   const wingL = el('g', { id: 'wingL' });
   wingL.appendChild(part(`${dir}/wingL.png`));
