@@ -9,11 +9,6 @@ const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 const squash = (dx: number, dy: number, sx: number, sy: number) =>
   `translate(${dx}, ${dy}) translate(${CX}, ${FLOOR_Y}) scale(${sx}, ${sy}) translate(${-CX}, ${-FLOOR_Y})`;
 
-const rot = (deg: number, p: { x: number; y: number }) =>
-  `rotate(${deg}, ${p.x}, ${p.y})`;
-
-const effects = (_ctx: AnimContext) => {};
-
 const applySweat = (sweat: SVGGElement | null, t: number) => {
   if (!sweat) return;
 
@@ -67,7 +62,6 @@ const idle: AnimFn = (ctx) => {
   const sx = 1.04 - phase * 0.08;
   const sy = 0.95 + phase * 0.08;
   root.setAttribute('transform', squash(0, -phase * 50, sx, sy));
-  effects(ctx);
 };
 const squat: AnimFn = (ctx) => {
   const { root, barbellBack, barbellFront, wingL, wingR, legs, sweat, t } = ctx;
@@ -94,7 +88,6 @@ const squat: AnimFn = (ctx) => {
     `translate(0, 40) translate(${PIVOT_R.x}, ${PIVOT_R.y}) rotate(55) scale(1, -1) translate(${-PIVOT_R.x}, ${-PIVOT_R.y})`,
   );
   applySweat(sweat, t);
-  effects(ctx);
 };
 
 const deadlift: AnimFn = (ctx) => {
@@ -122,8 +115,6 @@ const deadlift: AnimFn = (ctx) => {
   );
   legs?.setAttribute('transform', `translate(0, ${-15 * (1 - p)})`);
   applySweat(sweat, t);
-
-  effects(ctx);
 };
 
 const ohp: AnimFn = (ctx) => {
@@ -152,10 +143,9 @@ const ohp: AnimFn = (ctx) => {
     squash(0, 0, lerp(1.02, 0.97, p), lerp(0.97, 1.03, p)),
   );
   applySweat(sweat, t);
-  effects(ctx);
 };
 
-export const ANIMATIONS_PARTS: Record<AnimName, AnimFn> = {
+const ANIMATIONS_PARTS: Record<AnimName, AnimFn> = {
   idle,
   squat,
   deadlift,

@@ -87,26 +87,16 @@ function renderSweat(root: SVGGElement) {
 
   drops.forEach((drop) => {
     sweat.appendChild(
-      renderSweatDrop(
-        drop.x,
-        drop.y,
-        drop.size,
-        headX,
-        headY,
-        drop.seed,
-      ),
+      renderSweatDrop(drop.x, drop.y, drop.size, headX, headY, drop.seed),
     );
   });
 
   root.appendChild(sweat);
 }
 
-export function renderChickFromParts(
-  svg: SVGSVGElement,
-  dir: string,
-  sharedDir = '/chars/gym-equipment',
-  feetInFront = false,
-) {
+export function renderChick(svg: SVGSVGElement) {
+  const dir = '/chars/chick';
+  const sharedDir = '/chars/gym-equipment';
   svg.setAttribute('viewBox', '-120 -260 1264 1384');
 
   const legs = el('g', { id: 'legs' });
@@ -116,16 +106,15 @@ export function renderChickFromParts(
   feet.setAttribute('width', '608');
   feet.setAttribute('height', '608');
   legs.appendChild(feet);
-  if (!feetInFront) svg.appendChild(legs);
+  svg.appendChild(legs);
 
-  const root = el('g', { id: 'root' });
-  root.appendChild(barbell('barbellBack', `${sharedDir}/barbell-long.png`));
+  const root = el('g', { id: 'root' }) as SVGGElement;
+  root.appendChild(barbell('barbellBack', `${sharedDir}/barbell.png`));
 
   const body = part(`${dir}/body.png`);
   body.setAttribute('id', 'body');
   root.appendChild(body);
-
-  root.appendChild(barbell('barbellFront', `${sharedDir}/barbell-long.png`));
+  root.appendChild(barbell('barbellFront', `${sharedDir}/barbell.png`));
 
   const wingL = el('g', { id: 'wingL' });
   wingL.appendChild(part(`${dir}/wingL.png`));
@@ -134,12 +123,7 @@ export function renderChickFromParts(
   const wingR = el('g', { id: 'wingR' });
   wingR.appendChild(part(`${dir}/wingR.png`));
   root.appendChild(wingR);
-  svg.appendChild(root);
-  if (feetInFront) svg.appendChild(legs);
-}
 
-export function renderChick(svg: SVGSVGElement) {
-  renderChickFromParts(svg, '/chars/chick');
-  const root = svg.getElementById('root');
-  if (root) renderSweat(root as SVGGElement);
+  renderSweat(root);
+  svg.appendChild(root);
 }
