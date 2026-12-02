@@ -1,6 +1,7 @@
 @use '../../styles' as *;
 
 .profileContainer {
+  --profile-info-peek-height: 145px;
   width: 100%;
   border-radius: $radius-main;
   overflow: hidden;
@@ -15,13 +16,13 @@
   }
 
   @media (max-width: 780px) {
-    min-height: 660px;
+    min-height: 640px;
   }
 }
 
 .infoSection {
   position: absolute;
-  top: calc(100% - 145px);
+  top: calc(100% - var(--profile-info-peek-height));
   left: 0;
   right: 0;
   bottom: 0;
