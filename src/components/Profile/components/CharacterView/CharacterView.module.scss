@@ -11,6 +11,10 @@
   transition: background 0.3s ease;
 }
 .canvasWrapper {
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--profile-info-peek-height, 145px) - #{$radius-main});
+  left: 5%;
   width: 90%;
-  height: 100%;
+  height: auto;
 }
