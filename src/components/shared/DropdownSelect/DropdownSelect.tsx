@@ -27,10 +27,18 @@ export default function DropdownSelect<Value extends string>({
   displayLabel,
   placeholder = '선택하세요',
 }: DropdownSelectProps<Value>) {
+  const hasOptions = options.length > 0;
   const [isOpen, setIsOpen] = useState(false);
+  const [hadOptions, setHadOptions] = useState(hasOptions);
   const [pressAnimation, setPressAnimation] = useState<
     'keyboard' | 'touch' | null
   >(null);
+
+  if (hadOptions !== hasOptions) {
+    setHadOptions(hasOptions);
+    if (!hasOptions) setIsOpen(false);
+  }
+
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const touchPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -75,10 +83,6 @@ export default function DropdownSelect<Value extends string>({
     },
     [],
   );
-
-  useEffect(() => {
-    if (options.length === 0 && isOpen) close();
-  }, [close, isOpen, options.length]);
 
   useEffect(() => {
     if (!isOpen) return;
