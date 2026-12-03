@@ -9,6 +9,8 @@ import ThemedToaster from '@/components/shared/ThemedToaster/ThemedToaster';
 import ThemeColorSync from '@/components/shared/ThemeColorSync/ThemeColorSync';
 import ScrollToTopButton from '@/components/shared/ScrollToTopButton/ScrollToTopButton';
 
+import AppRuntime from '@/providers/AppRuntime';
+import AuthProvider from '@/providers/AuthProvider';
 import QueryProvider from '@/providers/QueryProvider';
 
 import '@/styles/globals.scss';
@@ -42,15 +44,19 @@ export default function RootLayout({
           <ThemeColorSync />
           <InstallBanner />
           <QueryProvider>
-            <div className={styles.wrapper}>
-              <main className={styles.container}>
-                <NicknameGate>
-                  <AuthForm />
-                  {children}
-                </NicknameGate>
-              </main>
-              <ScrollToTopButton />
-            </div>
+            <AuthProvider>
+              <AppRuntime>
+                <div className={styles.wrapper}>
+                  <main className={styles.container}>
+                    <NicknameGate>
+                      <AuthForm />
+                      {children}
+                    </NicknameGate>
+                  </main>
+                  <ScrollToTopButton />
+                </div>
+              </AppRuntime>
+            </AuthProvider>
           </QueryProvider>
           <NoticeModal />
           <ThemedToaster />
