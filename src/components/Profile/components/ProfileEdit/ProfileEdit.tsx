@@ -1,12 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import { useState, useRef, ChangeEvent } from 'react';
 import { User } from '@supabase/supabase-js';
 import { Camera } from 'lucide-react';
 import { toast } from 'sonner';
 
 import Button from '@/components/shared/Button/Button';
+import Avatar from '@/components/shared/Avatar/Avatar';
 import Loading from '@/components/shared/Loading/Loading';
 import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
 
@@ -286,20 +286,12 @@ export default function ProfileEdit({
             className={styles.avatarWrapper}
             onClick={() => !uploading && fileInputRef.current?.click()}
           >
-            {tempAvatar ? (
-              <Image
-                src={tempAvatar}
-                alt={`${tempNickname}님의 프로필 편집`}
-                className={styles.avatar}
-                width={85}
-                height={85}
-                unoptimized
-              />
-            ) : (
-              <div className={`${styles.avatar} ${styles.defaultAvatar}`}>
-                💪
-              </div>
-            )}
+            <Avatar
+              src={tempAvatar}
+              alt={`${tempNickname}님의 프로필 편집`}
+              size={85}
+              bordered={false}
+            />
             <div
               className={`${styles.avatarOverlay} ${uploading ? styles.uploading : ''}`}
             >

@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { UserRoundCheck, Mars, Venus, Minus } from 'lucide-react';
 
+import Avatar from '@/components/shared/Avatar/Avatar';
 import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
 
 import { useAuth } from '@/hooks/useAuth';
@@ -71,18 +71,11 @@ export default function UserCard({ user, isSubscribed }: UserCardProps) {
   const cardContent = (
     <>
       <div className={styles.avatarWrapper}>
-        {user.avatar_url ? (
-          <Image
-            src={user.avatar_url}
-            alt={user.nickname}
-            width={85}
-            height={85}
-            className={styles.avatar}
-            unoptimized
-          />
-        ) : (
-          <div className={styles.defaultAvatar}>💪</div>
-        )}
+        <Avatar
+          src={user.avatar_url}
+          alt={`${user.nickname}님의 프로필`}
+          bordered={false}
+        />
       </div>
 
       <div className={styles.userInfo}>
