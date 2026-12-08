@@ -14,21 +14,6 @@
     background: var(--color-bg-primary);
     overflow: hidden;
     flex-shrink: 0;
-    border: 2px solid var(--color-border-secondary);
-
-    .avatar {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .defaultAvatar {
-      @include font-xl-title;
-      @include flex-center;
-      line-height: 1;
-      user-select: none;
-      background-color: var(--color-bg-primary);
-    }
   }
 
   .nameWrapper {

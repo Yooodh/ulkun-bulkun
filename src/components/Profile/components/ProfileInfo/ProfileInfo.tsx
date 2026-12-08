@@ -1,7 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import { Mars, Venus, Minus } from 'lucide-react';
+
+import Avatar from '@/components/shared/Avatar/Avatar';
 
 import styles from './ProfileInfo.module.scss';
 
@@ -42,24 +43,15 @@ export default function ProfileInfo({
   status,
   gender,
 }: ProfileInfoProps) {
-  const hasAvatar = avatarUrl && avatarUrl.trim() !== '';
-
   return (
     <div className={styles.infoContainer}>
       <div className={styles.avatarWrapper}>
-        {hasAvatar ? (
-          <Image
-            src={avatarUrl}
-            alt={`${nickname}님의 프로필`}
-            className={styles.avatar}
-            width={85}
-            height={85}
-            priority
-            unoptimized
-          />
-        ) : (
-          <div className={styles.defaultAvatar}>💪</div>
-        )}
+        <Avatar
+          src={avatarUrl}
+          alt={`${nickname}님의 프로필`}
+          size={85}
+          priority
+        />
       </div>
       <div className={styles.nameWrapper}>
         <div className={styles.textGroup}>
