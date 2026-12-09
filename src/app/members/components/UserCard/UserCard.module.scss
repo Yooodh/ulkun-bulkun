@@ -65,35 +65,6 @@
     align-items: center;
     gap: 6px;
 
-    .genderBadge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 4px;
-      flex-shrink: 0;
-
-      &.male {
-        background: color-mix(in srgb, var(--color-primary) 12%, transparent);
-        color: var(--color-primary);
-      }
-
-      &.female {
-        background: color-mix(in srgb, var(--color-pink) 12%, transparent);
-        color: var(--color-pink);
-      }
-
-      &.unknown {
-        background: color-mix(
-          in srgb,
-          var(--color-text-muted) 12%,
-          transparent
-        );
-        color: var(--color-text-muted);
-      }
-    }
-
     .subscribedBadgeBtn {
       flex-shrink: 0;
       display: inline-flex;
