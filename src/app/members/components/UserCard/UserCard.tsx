@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { UserRoundCheck, Mars, Venus, Minus } from 'lucide-react';
+import { UserRoundCheck } from 'lucide-react';
 
 import Avatar from '@/components/shared/Avatar/Avatar';
+import GenderBadge from '@/components/shared/GenderBadge/GenderBadge';
 import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
 
 import { useAuth } from '@/hooks/useAuth';
@@ -21,30 +22,6 @@ type UserCardProps = {
   user: UserSummary;
   isSubscribed?: boolean;
 };
-
-function GenderBadge({ gender }: { gender: 'male' | 'female' | null }) {
-  if (gender === 'male') {
-    return (
-      <span className={`${styles.genderBadge} ${styles.male}`}>
-        <Mars size={12} strokeWidth={2.5} />
-      </span>
-    );
-  }
-
-  if (gender === 'female') {
-    return (
-      <span className={`${styles.genderBadge} ${styles.female}`}>
-        <Venus size={12} strokeWidth={2.5} />
-      </span>
-    );
-  }
-
-  return (
-    <span className={`${styles.genderBadge} ${styles.unknown}`}>
-      <Minus size={12} strokeWidth={2.5} />
-    </span>
-  );
-}
 
 export default function UserCard({ user, isSubscribed }: UserCardProps) {
   const isPrivate = user.is_public === false;

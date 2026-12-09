@@ -1,8 +1,7 @@
 'use client';
 
-import { Mars, Venus, Minus } from 'lucide-react';
-
 import Avatar from '@/components/shared/Avatar/Avatar';
+import GenderBadge from '@/components/shared/GenderBadge/GenderBadge';
 
 import styles from './ProfileInfo.module.scss';
 
@@ -12,30 +11,6 @@ type ProfileInfoProps = {
   status: string;
   gender?: 'male' | 'female' | null;
 };
-
-function GenderBadge({ gender }: { gender?: 'male' | 'female' | null }) {
-  if (gender === 'male') {
-    return (
-      <span className={`${styles.genderBadge} ${styles.male}`}>
-        <Mars size={14} strokeWidth={2.5} />
-      </span>
-    );
-  }
-
-  if (gender === 'female') {
-    return (
-      <span className={`${styles.genderBadge} ${styles.female}`}>
-        <Venus size={14} strokeWidth={2.5} />
-      </span>
-    );
-  }
-
-  return (
-    <span className={`${styles.genderBadge} ${styles.unknown}`}>
-      <Minus size={14} strokeWidth={2.5} />
-    </span>
-  );
-}
 
 export default function ProfileInfo({
   nickname,
@@ -58,7 +33,7 @@ export default function ProfileInfo({
           <span className={styles.subText}>{status}</span>
           <h2 className={styles.nickname}>
             {nickname}
-            <GenderBadge gender={gender} />
+            <GenderBadge gender={gender} size='medium' />
           </h2>
         </div>
       </div>

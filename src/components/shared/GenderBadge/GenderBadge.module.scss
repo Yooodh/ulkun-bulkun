@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  flex-shrink: 0;
+
+  &.small {
+    width: 18px;
+    height: 18px;
+  }
+
+  &.medium {
+    width: 20px;
+    height: 20px;
+  }
+
+  &.male {
+    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    color: var(--color-primary);
+  }
+
+  &.female {
+    background: color-mix(in srgb, var(--color-pink) 12%, transparent);
+    color: var(--color-pink);
+  }
+
+  &.unknown {
+    background: color-mix(in srgb, var(--color-text-muted) 12%, transparent);
+    color: var(--color-text-muted);
+  }
+}
