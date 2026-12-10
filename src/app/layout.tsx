@@ -6,12 +6,12 @@ import InstallBanner from '@/components/InstallBanner/InstallBanner';
 
 import NoticeModal from '@/components/shared/NoticeModal/NoticeModal';
 import ThemedToaster from '@/components/shared/ThemedToaster/ThemedToaster';
-import ThemeColorSync from '@/components/shared/ThemeColorSync/ThemeColorSync';
 import ScrollToTopButton from '@/components/shared/ScrollToTopButton/ScrollToTopButton';
 
 import AppRuntime from '@/providers/AppRuntime';
 import AuthProvider from '@/providers/AuthProvider';
 import QueryProvider from '@/providers/QueryProvider';
+import ThemeColorSync from '@/providers/ThemeColorSync';
 
 import '@/styles/globals.scss';
 import { Font } from '@/styles/fonts';
