@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
-import Button from '../Button/Button';
+import Button from '@/components/shared/Button/Button';
 
 import { fetchNotice, NOTICE_STORAGE_KEY, type Notice } from '@/lib/notice';
 
