@@ -1,10 +1,10 @@
 import { ThemeProvider } from 'next-themes';
 
 import AuthForm from '@/components/AuthForm/AuthForm';
+import NoticeModal from '@/components/NoticeModal/NoticeModal';
 import NicknameGate from '@/components/NicknameGate/NicknameGate';
 import InstallBanner from '@/components/InstallBanner/InstallBanner';
 
-import NoticeModal from '@/components/shared/NoticeModal/NoticeModal';
 import ThemedToaster from '@/components/shared/ThemedToaster/ThemedToaster';
 import ScrollToTopButton from '@/components/shared/ScrollToTopButton/ScrollToTopButton';
 
