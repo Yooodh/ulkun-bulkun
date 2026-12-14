@@ -23,16 +23,16 @@ import { useBestRecords } from '@/hooks/useBestRecords';
 
 import { calculateAge } from '@/utils/dateUtils';
 
+import { LIFTS, type LiftSubject } from '@/constants/lifts';
+
 import ChartState, { type ChartEmptyState } from '../ChartState/ChartState';
 import ChartTooltip from '../ChartTooltip/ChartTooltip';
 
 import {
-  LIFT_SUBJECTS,
   getLiftColor,
   getAgeBracket,
   getStandardKg,
   getReferenceBodyweight,
-  type LiftSubject,
   type Gender,
   type AgeBracket,
 } from '../../constants/strengthStandards';
@@ -139,12 +139,12 @@ export default function BodyweightChart({
   const chartData: ChartDataItem[] = useMemo(() => {
     if (!bestRecords || !bodyweight || !gender || !ageBracket) return [];
 
-    const items: { subject: LiftSubject; my1RM: number }[] = [
-      { subject: '스쿼트', my1RM: bestRecords.squat1rm },
-      { subject: '데드', my1RM: bestRecords.deadlift1rm },
-      { subject: '벤치', my1RM: bestRecords.bench1rm },
-      { subject: 'OHP', my1RM: bestRecords.ohp1rm },
-    ];
+    const items: { subject: LiftSubject; my1RM: number }[] = LIFTS.map(
+      (lift) => ({
+        subject: lift.shortLabel,
+        my1RM: bestRecords[lift.key],
+      }),
+    );
 
     return items.map((item) => {
       const ratio =
@@ -237,24 +237,18 @@ export default function BodyweightChart({
               중급자 목표 기준
             </p>
             <ul className={styles.infoList}>
-              {LIFT_SUBJECTS.map((subject) => {
+              {LIFTS.map(({ shortLabel, name }) => {
                 const adjustedKg = getStandardKg(
                   infoGender,
-                  subject,
+                  shortLabel,
                   infoAgeBracket,
                   infoBodyweight,
                 );
                 const multiple =
                   Math.round((adjustedKg / infoBodyweight) * 100) / 100;
-                const label =
-                  subject === '데드'
-                    ? '데드리프트'
-                    : subject === '벤치'
-                      ? '벤치프레스'
-                      : subject;
                 return (
-                  <li key={subject}>
-                    <span>{label}</span>
+                  <li key={shortLabel}>
+                    <span>{name}</span>
                     <strong>
                       {adjustedKg}kg (x{multiple.toFixed(2)})
                     </strong>
