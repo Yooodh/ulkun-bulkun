@@ -9,12 +9,12 @@ import Button from '@/components/shared/Button/Button';
 import Avatar from '@/components/shared/Avatar/Avatar';
 import Loading from '@/components/shared/Loading/Loading';
 import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
+import NicknameInput from '@/components/shared/NicknameInput/NicknameInput';
 
 import { useProfileUpdate } from '@/hooks/useProfileUpdate';
 import {
-  isValidNickname,
-  normalizeNickname,
   resolveResetNickname,
+  validateNickname,
 } from '@/utils/nicknameUtils';
 
 import styles from './ProfileEdit.module.scss';
@@ -92,11 +92,12 @@ export default function ProfileEdit({
   };
 
   const handleConfirmSave = (): void => {
-    const normalizedNickname = normalizeNickname(tempNickname);
+    const { normalizedNickname, errorMessage: nicknameError } =
+      validateNickname(tempNickname);
     const trimmedStatus = tempStatus.trim();
 
-    if (!isValidNickname(normalizedNickname)) {
-      toast.info('닉네임은 한글, 영문 소문자, 숫자로 2~10자 입력해 주세요.', {
+    if (nicknameError) {
+      toast.info(nicknameError, {
         id: 'profile-edit-validation',
       });
       return;
@@ -328,17 +329,13 @@ export default function ProfileEdit({
           </div>
 
           <div className={styles.field}>
-            <label>닉네임</label>
-            <div className={styles.inputWrapper}>
-              <input
-                type='text'
-                value={tempNickname}
-                onChange={(e) => setTempNickname(e.target.value)}
-                placeholder='한글, 영문 소문자, 숫자 (2~10자)'
-                maxLength={10}
-              />
-              <span>{tempNickname.length}/10</span>
-            </div>
+            <label htmlFor='profile-nickname'>닉네임</label>
+            <NicknameInput
+              id='profile-nickname'
+              value={tempNickname}
+              onChange={setTempNickname}
+              variant='profile'
+            />
           </div>
 
           <div className={styles.field}>
