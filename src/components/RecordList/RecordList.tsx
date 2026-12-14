@@ -18,6 +18,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { formatDate } from '@/utils/dateUtils';
 import { calc1RM } from '@/utils/recordUtils';
 
+import { LIFTS } from '@/constants/lifts';
+
 import { StrengthRecord } from '@/types/record';
 
 type RecordListProps = {
@@ -156,10 +158,9 @@ export default function RecordList({ userId }: RecordListProps) {
               <thead>
                 <tr>
                   <th>날짜</th>
-                  <th>스쿼트</th>
-                  <th>데드</th>
-                  <th>벤치</th>
-                  <th>OHP</th>
+                  {LIFTS.map((lift) => (
+                    <th key={lift.key}>{lift.shortLabel}</th>
+                  ))}
                   <th>합계</th>
                   {!isReadOnly && <th>관리</th>}
                 </tr>
@@ -208,30 +209,15 @@ export default function RecordList({ userId }: RecordListProps) {
                           {formatDate(displayDate)}
                         </span>
                       </td>
-                      <WeightCell
-                        weight={r.squat}
-                        reps={r.squat_reps ?? 1}
-                        label='스쿼트'
-                        className={styles.liftCell}
-                      />
-                      <WeightCell
-                        weight={r.deadlift}
-                        reps={r.deadlift_reps ?? 1}
-                        label='데드'
-                        className={styles.liftCell}
-                      />
-                      <WeightCell
-                        weight={r.bench_press}
-                        reps={r.bench_press_reps ?? 1}
-                        label='벤치'
-                        className={styles.liftCell}
-                      />
-                      <WeightCell
-                        weight={r.ohp}
-                        reps={r.ohp_reps ?? 1}
-                        label='OHP'
-                        className={styles.liftCell}
-                      />
+                      {LIFTS.map((lift) => (
+                        <WeightCell
+                          key={lift.key}
+                          weight={r[lift.key]}
+                          reps={r[lift.repsKey] ?? 1}
+                          label={lift.shortLabel}
+                          className={styles.liftCell}
+                        />
+                      ))}
                       <td data-label='합계' className={styles.total}>
                         <span className={styles.totalValue}>
                           {r.total_weight === 0 ? '-' : `${r.total_weight}kg`}
