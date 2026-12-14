@@ -9,52 +9,9 @@ import { useRecordForm } from '@/hooks/useRecordForm';
 
 import { blockInvalidNumberChars, stopWheelChange } from '@/utils/inputUtils';
 
-import { RecordFormState } from '@/types/record';
+import { LIFTS } from '@/constants/lifts';
 
 import styles from './RecordForm.module.scss';
-
-const FIELDS: {
-  name: keyof Pick<
-    RecordFormState,
-    'squat' | 'deadlift' | 'bench_press' | 'ohp'
-  >;
-  repsKey: keyof Pick<
-    RecordFormState,
-    'squat_reps' | 'deadlift_reps' | 'bench_press_reps' | 'ohp_reps'
-  >;
-  label: string;
-  required: boolean;
-  ko: string;
-}[] = [
-  {
-    name: 'squat',
-    repsKey: 'squat_reps',
-    label: '스쿼트 (kg)',
-    required: true,
-    ko: '스쿼트',
-  },
-  {
-    name: 'deadlift',
-    repsKey: 'deadlift_reps',
-    label: '데드리프트 (kg)',
-    required: true,
-    ko: '데드리프트',
-  },
-  {
-    name: 'bench_press',
-    repsKey: 'bench_press_reps',
-    label: '벤치프레스 (kg)',
-    required: true,
-    ko: '벤치프레스',
-  },
-  {
-    name: 'ohp',
-    repsKey: 'ohp_reps',
-    label: 'OHP (kg)',
-    required: false,
-    ko: 'OHP',
-  },
-];
 
 export default function RecordForm() {
   const queryClient = useQueryClient();
@@ -74,28 +31,28 @@ export default function RecordForm() {
         queryClient.invalidateQueries({ queryKey: ['records', user.id] });
     },
     onCommitSuccess: (fieldName) => {
-      const field = FIELDS.find((f) => f.name === fieldName);
-      toast.success(`${field?.ko || fieldName} 기록 완료!`, {
+      const field = LIFTS.find((lift) => lift.key === fieldName);
+      toast.success(`${field?.name || fieldName} 기록 완료!`, {
         id: `record-commit-${fieldName}`,
       });
     },
     onError: (message) => toast.error(`${message}`, { id: 'record-error' }),
   });
 
-  const isAllRequiredCommitted = FIELDS.filter((f) => f.required).every(
-    (f) => lastCommits[f.name] !== '',
+  const isAllRequiredCommitted = LIFTS.filter((lift) => lift.required).every(
+    (lift) => lastCommits[lift.key] !== '',
   );
 
   return (
     <div className={styles.formContainer}>
       <form onSubmit={handleSubmit}>
-        {FIELDS.map(({ name, repsKey, label, required }) => {
+        {LIFTS.map(({ key: name, repsKey, name: liftName, required }) => {
           const committedValue = lastCommits[name];
           const isFieldCommitted = !!committedValue;
 
           return (
             <div key={name} className={styles.inputGroup}>
-              <label>{label}</label>
+              <label>{liftName} (kg)</label>
               <div className={styles.inputAction}>
                 <input
                   type='number'

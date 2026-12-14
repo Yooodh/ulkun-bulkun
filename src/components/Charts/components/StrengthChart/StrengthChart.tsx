@@ -16,10 +16,12 @@ import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { useBestRecords } from '@/hooks/useBestRecords';
 
+import { LIFTS, type LiftSubject } from '@/constants/lifts';
+
 import ChartState from '../ChartState/ChartState';
 import ChartTooltip from '../ChartTooltip/ChartTooltip';
 
-import { getLiftColor, type LiftSubject } from '../../constants/strengthStandards';
+import { getLiftColor } from '../../constants/strengthStandards';
 
 import styles from './StrengthChart.module.scss';
 
@@ -101,15 +103,12 @@ export default function StrengthChart({
   const chartData = useMemo(() => {
     if (!bestRecords) return [];
 
-    const { squat1rm, deadlift1rm, bench1rm, ohp1rm } = bestRecords;
-    const squatBase = squat1rm;
+    const squatBase = bestRecords.squat;
 
-    const items = [
-      { subject: '스쿼트', my1RM: squat1rm },
-      { subject: '데드', my1RM: deadlift1rm },
-      { subject: '벤치', my1RM: bench1rm },
-      { subject: 'OHP', my1RM: ohp1rm },
-    ];
+    const items = LIFTS.map((lift) => ({
+      subject: lift.shortLabel,
+      my1RM: bestRecords[lift.key],
+    }));
 
     return items.map((item) => {
       const standardVal = Math.round(squatBase * STANDARD_RATIOS[item.subject]);

@@ -1,25 +1,30 @@
 import { useMemo } from 'react';
 
 import { getBest1RM } from '@/utils/recordUtils';
-import type { StrengthRecord } from '@/types/record';
+
+import { LIFTS } from '@/constants/lifts';
+
+import type { StrengthRecord, WeightField } from '@/types/record';
+
+type BestRecords = Record<WeightField, number>;
 
 export function useBestRecords(records: StrengthRecord[]) {
   const bestRecords = useMemo(() => {
     if (!records.length) return null;
 
-    return {
-      squat1rm: getBest1RM(records, 'squat', 'squat_reps'),
-      deadlift1rm: getBest1RM(records, 'deadlift', 'deadlift_reps'),
-      bench1rm: getBest1RM(records, 'bench_press', 'bench_press_reps'),
-      ohp1rm: getBest1RM(records, 'ohp', 'ohp_reps'),
-    };
+    return Object.fromEntries(
+      LIFTS.map((lift) => [
+        lift.key,
+        getBest1RM(records, lift.key, lift.repsKey),
+      ]),
+    ) as BestRecords;
   }, [records]);
 
   const hasBigThree =
     !!bestRecords &&
-    bestRecords.squat1rm > 0 &&
-    bestRecords.deadlift1rm > 0 &&
-    bestRecords.bench1rm > 0;
+    LIFTS.filter((lift) => lift.includeInTotal).every(
+      (lift) => bestRecords[lift.key] > 0,
+    );
 
   return { bestRecords, hasBigThree };
 }

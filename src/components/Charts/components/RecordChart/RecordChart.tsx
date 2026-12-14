@@ -42,9 +42,12 @@ import {
   toSeoulInputDate,
 } from '@/utils/dateUtils';
 import { calc1RM } from '@/utils/recordUtils';
-import { COLORS } from '../../constants/strengthStandards';
 
-import { StrengthRecord } from '@/types/record';
+import { LIFTS } from '@/constants/lifts';
+
+import type { StrengthRecord, WeightField } from '@/types/record';
+
+import { COLORS } from '../../constants/strengthStandards';
 
 import ChartState from '../ChartState/ChartState';
 
@@ -67,6 +70,11 @@ type ChartDataPoint = StrengthRecord & {
   total_1rm: number;
 };
 
+type Lift1RmKey = Extract<keyof ChartDataPoint, `${WeightField}_1rm`>;
+
+const getLift1RmKey = (key: WeightField): Lift1RmKey =>
+  `${key}_1rm` as Lift1RmKey;
+
 type ChartPart = {
   key: keyof StrengthRecord;
   rmKey: keyof ChartDataPoint;
@@ -81,25 +89,12 @@ const PARTS: ChartPart[] = [
     label: 'Total',
     color: COLORS.total_weight,
   },
-  {
-    key: 'squat',
-    rmKey: 'squat_1rm',
-    label: '스쿼트',
-    color: COLORS.squat,
-  },
-  {
-    key: 'deadlift',
-    rmKey: 'deadlift_1rm',
-    label: '데드',
-    color: COLORS.deadlift,
-  },
-  {
-    key: 'bench_press',
-    rmKey: 'bench_press_1rm',
-    label: '벤치',
-    color: COLORS.bench_press,
-  },
-  { key: 'ohp', rmKey: 'ohp_1rm', label: 'OHP', color: COLORS.ohp },
+  ...LIFTS.map((lift) => ({
+    key: lift.key,
+    rmKey: getLift1RmKey(lift.key),
+    label: lift.shortLabel,
+    color: COLORS[lift.key],
+  })),
 ];
 
 type ChartTooltipProps = {
@@ -141,9 +136,10 @@ function buildChartData(
     .filter(({ record, date }) => {
       if (Number.isNaN(date.getTime())) return false;
       if (activePart.key === 'total_weight') {
-        return (
-          record.squat > 0 && record.deadlift > 0 && record.bench_press > 0
-        );
+        return LIFTS.filter((lift) => lift.includeInTotal).every((lift) => {
+          const weight = record[lift.key];
+          return typeof weight === 'number' && weight > 0;
+        });
       }
       const value = record[activePart.key];
       return typeof value === 'number' && value > 0;
@@ -159,13 +155,22 @@ function buildChartData(
       return sortableCreatedAtA - sortableCreatedAtB;
     })
     .map(({ record, date }) => {
-      const squat1rm = calc1RM(record.squat, record.squat_reps ?? 1);
-      const deadlift1rm = calc1RM(record.deadlift, record.deadlift_reps ?? 1);
-      const benchPress1rm = calc1RM(
-        record.bench_press,
-        record.bench_press_reps ?? 1,
+      const lift1Rms = Object.fromEntries(
+        LIFTS.map((lift) => {
+          const weight = record[lift.key] ?? 0;
+          return [
+            getLift1RmKey(lift.key),
+            calc1RM(weight, record[lift.repsKey] ?? 1),
+          ];
+        }),
+      ) as Pick<
+        ChartDataPoint,
+        'squat_1rm' | 'deadlift_1rm' | 'bench_press_1rm' | 'ohp_1rm'
+      >;
+      const total1rm = LIFTS.filter((lift) => lift.includeInTotal).reduce(
+        (total, lift) => total + lift1Rms[getLift1RmKey(lift.key)],
+        0,
       );
-      const ohp1rm = record.ohp ? calc1RM(record.ohp, record.ohp_reps ?? 1) : 0;
 
       return {
         ...record,
@@ -174,11 +179,8 @@ function buildChartData(
           ? `${record.recorded_at}_${record.created_at}`
           : record.created_at,
         timestamp: date.getTime(),
-        squat_1rm: squat1rm,
-        deadlift_1rm: deadlift1rm,
-        bench_press_1rm: benchPress1rm,
-        ohp_1rm: ohp1rm,
-        total_1rm: squat1rm + deadlift1rm + benchPress1rm,
+        ...lift1Rms,
+        total_1rm: total1rm,
       };
     });
 }

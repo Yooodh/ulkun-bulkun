@@ -9,6 +9,8 @@ import Loading from '@/components/shared/Loading/Loading';
 import { formatDate } from '@/utils/dateUtils';
 import { getBestRecord, calculateWeeklyStreak } from '@/utils/recordUtils';
 
+import { LIFTS } from '@/constants/lifts';
+
 import { StrengthRecord } from '@/types/record';
 
 type StatsSectionProps = {
@@ -23,34 +25,22 @@ export default function StatsSection({
   onClick,
 }: StatsSectionProps) {
   const stats = useMemo(() => {
-    if (!records || records.length === 0) {
-      return {
-        bigThree: 0,
-        weeklyStreak: 0,
-        sbdoStats: [
-          { label: '스쿼트', value: 0, date: '' },
-          { label: '데드', value: 0, date: '' },
-          { label: '벤치', value: 0, date: '' },
-          { label: 'OHP', value: 0, date: '' },
-        ],
-      };
-    }
-
-    const bestS = getBestRecord(records, 'squat');
-    const bestB = getBestRecord(records, 'bench_press');
-    const bestD = getBestRecord(records, 'deadlift');
-    const bestO = getBestRecord(records, 'ohp');
-    const weeklyStreak = calculateWeeklyStreak(records);
+    const liftStats = LIFTS.map((lift) => ({
+      label: lift.shortLabel,
+      includeInTotal: lift.includeInTotal,
+      ...getBestRecord(records, lift.key),
+    }));
 
     return {
-      bigThree: bestS.value + bestB.value + bestD.value,
-      weeklyStreak,
-      sbdoStats: [
-        { label: '스쿼트', value: bestS.value, date: bestS.date },
-        { label: '데드', value: bestD.value, date: bestD.date },
-        { label: '벤치', value: bestB.value, date: bestB.date },
-        { label: 'OHP', value: bestO.value, date: bestO.date },
-      ],
+      bigThree: liftStats
+        .filter((lift) => lift.includeInTotal)
+        .reduce((total, lift) => total + lift.value, 0),
+      weeklyStreak: calculateWeeklyStreak(records),
+      sbdoStats: liftStats.map(({ label, value, date }) => ({
+        label,
+        value,
+        date,
+      })),
     };
   }, [records]);
 
