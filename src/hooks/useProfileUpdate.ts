@@ -6,9 +6,8 @@ import { toast } from 'sonner';
 
 import { supabase } from '@/lib/supabase';
 import {
-  isValidNickname,
-  normalizeNickname,
   resolveResetNickname,
+  validateNickname,
 } from '@/utils/nicknameUtils';
 
 const isNicknameConflict = (
@@ -81,9 +80,9 @@ export function useProfileUpdate(user: User) {
     birthDate?: string | null,
   ) => {
     try {
-      const normalizedNickname = normalizeNickname(nickname);
-      if (!isValidNickname(normalizedNickname)) {
-        toast.error('닉네임은 한글, 영문 소문자, 숫자로 2~10자 입력해 주세요.', {
+      const { normalizedNickname, errorMessage } = validateNickname(nickname);
+      if (errorMessage) {
+        toast.error(errorMessage, {
           id: 'profile-nickname-validation',
         });
         return false;

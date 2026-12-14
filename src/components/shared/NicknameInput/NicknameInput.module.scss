@@ -1,0 +1,60 @@
+@use '../../../styles' as *;
+
+.inputWrapper {
+  position: relative;
+  width: 100%;
+
+  input {
+    width: 100%;
+    border: 3px solid var(--color-border-primary);
+    border-radius: $radius-main;
+    outline: none;
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+
+    &:focus {
+      border-color: var(--color-primary);
+      background: var(--color-bg-tint);
+    }
+
+    &::placeholder {
+      color: var(--color-text-muted);
+      font-weight: $font-light;
+    }
+  }
+
+  span {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    color: var(--color-gray);
+    pointer-events: none;
+  }
+
+  &.setup {
+    input {
+      @include font-md-title;
+      padding: 15px 30px 15px 17px;
+    }
+
+    span {
+      @include font-body;
+      right: 15px;
+    }
+  }
+
+  &.profile {
+    input {
+      @include font-body;
+      padding: 10px 25px 10px 12px;
+    }
+
+    span {
+      @include font-sm;
+    }
+  }
+}

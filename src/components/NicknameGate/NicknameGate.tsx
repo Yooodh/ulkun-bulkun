@@ -8,11 +8,18 @@ import { supabase } from '@/lib/supabase';
 
 import Button from '@/components/shared/Button/Button';
 import Loading from '@/components/shared/Loading/Loading';
+import NicknameInput from '@/components/shared/NicknameInput/NicknameInput';
 
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 
-import { isValidNickname, normalizeNickname } from '@/utils/nicknameUtils';
+import {
+  isValidNickname,
+  normalizeNickname,
+  NICKNAME_MAX_LENGTH,
+  NICKNAME_MIN_LENGTH,
+  validateNickname,
+} from '@/utils/nicknameUtils';
 
 import styles from './NicknameGate.module.scss';
 
@@ -109,10 +116,11 @@ function NicknameSetup({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const normalizedNickname = normalizeNickname(nickname);
+    const { normalizedNickname, errorMessage: validationError } =
+      validateNickname(nickname);
 
-    if (!isValidNickname(normalizedNickname)) {
-      setErrorMessage('한글, 영문 소문자, 숫자로 2~10자 입력해 주세요.');
+    if (validationError) {
+      setErrorMessage(validationError);
       return;
     }
 
@@ -166,24 +174,21 @@ function NicknameSetup({
         <section className={styles.card}>
           <h1>닉네임을 설정해 주세요</h1>
           <p>
-            계속하려면 닉네임 설정이 필요해요. 한글, 영문, 숫자를 2~10자로
+            계속하려면 닉네임 설정이 필요해요. 한글, 영문, 숫자를{' '}
+            {NICKNAME_MIN_LENGTH}~{NICKNAME_MAX_LENGTH}자로
             입력할 수 있고 영문은 소문자로 저장됩니다.
           </p>
           <form className={styles.form} onSubmit={handleSubmit}>
-            <div className={styles.inputWrapper}>
-              <input
-                id='nickname-setup'
-                type='text'
-                value={nickname}
-                onChange={(event) => setNickname(event.target.value)}
-                placeholder='한글, 영문 소문자, 숫자 (2~10자)'
-                maxLength={10}
-                autoComplete='nickname'
-                autoCapitalize='none'
-                autoFocus
-              />
-              <span>{nickname.length}/10</span>
-            </div>
+            <NicknameInput
+              id='nickname-setup'
+              value={nickname}
+              onChange={setNickname}
+              variant='setup'
+              ariaLabel='닉네임'
+              autoComplete='nickname'
+              autoCapitalize='none'
+              autoFocus
+            />
             {errorMessage && (
               <p className={styles.error} role='alert'>
                 {errorMessage}
