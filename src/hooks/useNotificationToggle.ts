@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/client/supabase';
 
 import { subscribeAndSave } from '@/utils/pushSubscriptionUtils';
 

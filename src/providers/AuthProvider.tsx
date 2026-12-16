@@ -10,7 +10,7 @@ import {
 } from 'react';
 import type { AuthResponse, OAuthResponse, User } from '@supabase/supabase-js';
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/client/supabase';
 
 export type AuthContextValue = {
   user: User | null;

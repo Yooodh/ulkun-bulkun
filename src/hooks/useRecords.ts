@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/client/supabase';
 
 import { StrengthRecord } from '@/types/record';
 

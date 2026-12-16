@@ -4,7 +4,11 @@ import { useCallback, useEffect, useState } from 'react';
 
 import Button from '@/components/shared/Button/Button';
 
-import { fetchNotice, NOTICE_STORAGE_KEY, type Notice } from '@/lib/notice';
+import {
+  fetchNotice,
+  NOTICE_STORAGE_KEY,
+  type Notice,
+} from '@/lib/client/notice';
 
 import styles from './NoticeModal.module.scss';
 

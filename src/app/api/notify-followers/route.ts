@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import type { PushSubscription } from 'web-push';
 
-import { supabaseAdmin } from '@/lib/supabaseAdmin';
+import { supabaseAdmin } from '@/lib/server/supabaseAdmin';
 import {
   authenticatePushRequest,
   claimNotificationEvent,
   readUuidField,
   sendPushNotification,
-} from '@/lib/pushNotifications';
+} from '@/lib/server/pushNotifications';
 
 export async function POST(req: NextRequest) {
   const authResult = await authenticatePushRequest(req);

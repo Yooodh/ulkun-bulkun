@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { User } from '@supabase/supabase-js';
 import { toast } from 'sonner';
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/client/supabase';
 import {
   resolveResetNickname,
   validateNickname,
