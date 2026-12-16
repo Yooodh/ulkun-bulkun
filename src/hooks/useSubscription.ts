@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/client/supabase';
 
 export function useSubscription(targetId?: string, myId?: string) {
   const queryClient = useQueryClient();

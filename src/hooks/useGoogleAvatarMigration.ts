@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { User } from '@supabase/supabase-js';
 
 import { useProfile } from '@/hooks/useProfile';
-import { migrateGoogleAvatar } from '@/lib/migrateGoogleAvatar';
+import { migrateGoogleAvatar } from '@/lib/client/migrateGoogleAvatar';
 
 const MAX_RETRIES = 5;
 

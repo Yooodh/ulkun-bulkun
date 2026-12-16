@@ -4,7 +4,7 @@ import { FormEvent, ReactNode, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@/lib/client/supabase';
 
 import Button from '@/components/shared/Button/Button';
 import Loading from '@/components/shared/Loading/Loading';
