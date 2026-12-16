@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 import type { PushSubscription } from 'web-push';
 import webpush from 'web-push';
 
-import { supabaseAdmin } from '@/lib/supabaseAdmin';
+import { supabaseAdmin } from '@/lib/server/supabaseAdmin';
 
 webpush.setVapidDetails(
   'mailto:eogus2604@gmail.com',
