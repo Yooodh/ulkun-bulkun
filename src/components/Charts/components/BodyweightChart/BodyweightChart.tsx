@@ -19,11 +19,12 @@ import { InfoIcon } from 'lucide-react';
 import { useRecords } from '@/hooks/useRecords';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
-import { useBestRecords } from '@/hooks/useBestRecords';
 
 import { calculateAge } from '@/utils/dateUtils';
 
-import { LIFTS, type LiftSubject } from '@/constants/lifts';
+import { useBestRecords } from '@/components/Charts/hooks/useBestRecords';
+
+import { LIFTS } from '@/constants/lifts';
 
 import ChartState, { type ChartEmptyState } from '../ChartState/ChartState';
 import ChartTooltip from '../ChartTooltip/ChartTooltip';
@@ -33,6 +34,7 @@ import {
   getAgeBracket,
   getStandardKg,
   getReferenceBodyweight,
+  type LiftSubject,
   type Gender,
   type AgeBracket,
 } from '../../constants/strengthStandards';

@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 
-import { getBest1RM } from '@/utils/recordUtils';
-
 import { LIFTS } from '@/constants/lifts';
 
 import type { StrengthRecord, WeightField } from '@/types/record';
+
+import { getBest1RM } from '../utils/bestRecords';
 
 type BestRecords = Record<WeightField, number>;
 

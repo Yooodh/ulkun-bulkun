@@ -46,5 +46,3 @@ export const LIFTS = [
     includeInTotal: false,
   },
 ] as const satisfies readonly LiftDefinition[];
-
-export type LiftSubject = (typeof LIFTS)[number]['shortLabel'];

@@ -33,23 +33,26 @@ import { useAuth } from '@/hooks/useAuth';
 import {
   RANGE_OPTIONS,
   useRecordChartRange,
-} from '@/hooks/useRecordChartRange';
+} from '@/components/Charts/hooks/useRecordChartRange';
 
 import {
   formatDate,
-  formatLongDate,
   parseDateValue,
   toSeoulInputDate,
 } from '@/utils/dateUtils';
-import { calc1RM } from '@/utils/recordUtils';
 
 import { LIFTS } from '@/constants/lifts';
-
-import type { StrengthRecord, WeightField } from '@/types/record';
 
 import { COLORS } from '../../constants/strengthStandards';
 
 import ChartState from '../ChartState/ChartState';
+
+import {
+  buildRecordChartData,
+  getLift1RmKey,
+  type ChartDataPoint,
+  type ChartSeriesKey,
+} from './utils/recordChartUtils';
 
 import styles from './RecordChart.module.scss';
 
@@ -59,24 +62,8 @@ type RecordChartProps = {
   onHasDataChange?: (hasData: boolean) => void;
 };
 
-type ChartDataPoint = StrengthRecord & {
-  fullDate: string;
-  xKey: string;
-  timestamp: number;
-  squat_1rm: number;
-  deadlift_1rm: number;
-  bench_press_1rm: number;
-  ohp_1rm: number;
-  total_1rm: number;
-};
-
-type Lift1RmKey = Extract<keyof ChartDataPoint, `${WeightField}_1rm`>;
-
-const getLift1RmKey = (key: WeightField): Lift1RmKey =>
-  `${key}_1rm` as Lift1RmKey;
-
 type ChartPart = {
-  key: keyof StrengthRecord;
+  key: ChartSeriesKey;
   rmKey: keyof ChartDataPoint;
   label: string;
   color: string;
@@ -123,68 +110,6 @@ function ChartTooltip({
   );
 }
 
-function buildChartData(
-  records: StrengthRecord[],
-  activePart: ChartPart,
-): ChartDataPoint[] {
-  return records
-    .map((record) => ({
-      record,
-      date: parseDateValue(record.recorded_at || record.created_at),
-      createdAt: parseDateValue(record.created_at),
-    }))
-    .filter(({ record, date }) => {
-      if (Number.isNaN(date.getTime())) return false;
-      if (activePart.key === 'total_weight') {
-        return LIFTS.filter((lift) => lift.includeInTotal).every((lift) => {
-          const weight = record[lift.key];
-          return typeof weight === 'number' && weight > 0;
-        });
-      }
-      const value = record[activePart.key];
-      return typeof value === 'number' && value > 0;
-    })
-    .sort((a, b) => {
-      const timeDifference = a.date.getTime() - b.date.getTime();
-      if (timeDifference !== 0) return timeDifference;
-
-      const createdAtA = a.createdAt.getTime();
-      const createdAtB = b.createdAt.getTime();
-      const sortableCreatedAtA = Number.isNaN(createdAtA) ? 0 : createdAtA;
-      const sortableCreatedAtB = Number.isNaN(createdAtB) ? 0 : createdAtB;
-      return sortableCreatedAtA - sortableCreatedAtB;
-    })
-    .map(({ record, date }) => {
-      const lift1Rms = Object.fromEntries(
-        LIFTS.map((lift) => {
-          const weight = record[lift.key] ?? 0;
-          return [
-            getLift1RmKey(lift.key),
-            calc1RM(weight, record[lift.repsKey] ?? 1),
-          ];
-        }),
-      ) as Pick<
-        ChartDataPoint,
-        'squat_1rm' | 'deadlift_1rm' | 'bench_press_1rm' | 'ohp_1rm'
-      >;
-      const total1rm = LIFTS.filter((lift) => lift.includeInTotal).reduce(
-        (total, lift) => total + lift1Rms[getLift1RmKey(lift.key)],
-        0,
-      );
-
-      return {
-        ...record,
-        fullDate: formatLongDate(date),
-        xKey: record.recorded_at
-          ? `${record.recorded_at}_${record.created_at}`
-          : record.created_at,
-        timestamp: date.getTime(),
-        ...lift1Rms,
-        total_1rm: total1rm,
-      };
-    });
-}
-
 function formatAxisDate(value: string, data: ChartDataPoint[]) {
   const index = data.findIndex((point) => point.xKey === value);
   const isEndpoint = index === 0 || index === data.length - 1;
@@ -219,7 +144,7 @@ export default function RecordChart({
   const isPageLoading = recordsLoading || (isReadOnly && profileLoading);
 
   const chartData = useMemo(
-    () => buildChartData(records, activePart),
+    () => buildRecordChartData(records, activePart.key),
     [records, activePart],
   );
   const rangeControls = useRecordChartRange(chartData);
