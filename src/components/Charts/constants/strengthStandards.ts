@@ -1,5 +1,6 @@
-import { LIFTS, type LiftSubject } from '@/constants/lifts';
+import { LIFTS } from '@/constants/lifts';
 
+export type LiftSubject = (typeof LIFTS)[number]['shortLabel'];
 export type ChartColorKey = 'total_weight' | (typeof LIFTS)[number]['key'];
 export type Gender = 'male' | 'female';
 export type AgeBracket = '18-39' | '40-49' | '50-59' | '60+';
