@@ -14,14 +14,18 @@ import { InfoIcon } from 'lucide-react';
 import { useRecords } from '@/hooks/useRecords';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
-import { useBestRecords } from '@/hooks/useBestRecords';
 
-import { LIFTS, type LiftSubject } from '@/constants/lifts';
+import { useBestRecords } from '@/components/Charts/hooks/useBestRecords';
+
+import { LIFTS } from '@/constants/lifts';
 
 import ChartState from '../ChartState/ChartState';
 import ChartTooltip from '../ChartTooltip/ChartTooltip';
 
-import { getLiftColor } from '../../constants/strengthStandards';
+import {
+  getLiftColor,
+  type LiftSubject,
+} from '../../constants/strengthStandards';
 
 import styles from './StrengthChart.module.scss';
 
