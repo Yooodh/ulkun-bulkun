@@ -2,17 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { supabase } from '@/lib/client/supabase';
 
-export type ProfileData = {
-  id: string;
-  nickname: string;
-  avatar_url: string;
-  status_message: string;
-  is_public: boolean;
-  weight: number | null;
-  gender: 'male' | 'female' | null;
-  birth_date: string | null;
-  background_color: string;
-};
+import type { ProfileData } from '@/types/profile';
 
 export function useProfile(userId: string | undefined) {
   return useQuery({
