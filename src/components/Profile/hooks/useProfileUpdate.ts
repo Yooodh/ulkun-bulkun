@@ -5,10 +5,8 @@ import { User } from '@supabase/supabase-js';
 import { toast } from 'sonner';
 
 import { supabase } from '@/lib/client/supabase';
-import {
-  resolveResetNickname,
-  validateNickname,
-} from '@/utils/nicknameUtils';
+
+import { resolveResetNickname, validateNickname } from '@/utils/nicknameUtils';
 
 const isNicknameConflict = (
   error: { code?: string; details?: string; message?: string } | null,
@@ -59,10 +57,14 @@ export function useProfileUpdate(user: User) {
       const markerIndex = url.pathname.indexOf(marker);
       if (markerIndex < 0) return;
 
-      const filePath = decodeURIComponent(url.pathname.slice(markerIndex + marker.length));
+      const filePath = decodeURIComponent(
+        url.pathname.slice(markerIndex + marker.length),
+      );
       if (!filePath.startsWith(`${user.id}/`)) return;
 
-      const { error } = await supabase.storage.from('avatar').remove([filePath]);
+      const { error } = await supabase.storage
+        .from('avatar')
+        .remove([filePath]);
       if (error) console.error('Avatar cleanup error:', error);
     } catch (error) {
       console.error('Avatar cleanup error:', error);
