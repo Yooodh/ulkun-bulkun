@@ -12,17 +12,18 @@ import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { useRecords } from '@/hooks/useRecords';
-import { useProfileUpdate } from '@/hooks/useProfileUpdate';
 import { useSubscription } from '@/hooks/useSubscription';
-import { useNotificationToggle } from '@/hooks/useNotificationToggle';
-
-import { calculateTotalPR } from '@/utils/recordUtils';
 
 import CharacterView from './components/CharacterView/CharacterView';
 import ProfileEdit from './components/ProfileEdit/ProfileEdit';
 import ProfileInfo from './components/ProfileInfo/ProfileInfo';
 import StatsSection from './components/StatsSection/StatsSection';
 import ActionsSection from './components/ActionsSection/ActionsSection';
+
+import { useProfileUpdate } from './hooks/useProfileUpdate';
+import { useNotificationToggle } from './hooks/useNotificationToggle';
+
+import { calculateTotalPR } from './utils/profileUtils';
 
 import styles from './Profile.module.scss';
 
@@ -33,10 +34,7 @@ type ProfileProps = {
 
 const subscribeToNothing = () => () => {};
 
-export default function Profile({
-  userId,
-  readOnly = false,
-}: ProfileProps) {
+export default function Profile({ userId, readOnly = false }: ProfileProps) {
   const { user } = useAuth();
   const targetId = userId || user?.id;
 
@@ -92,18 +90,20 @@ export default function Profile({
     birthDate: string | null,
   ) => {
     if (!profile) return;
-    queryClient.setQueryData(['profile', targetId], (current: typeof profile) =>
-      current
-        ? {
-            ...current,
-            nickname,
-            avatar_url,
-            status_message,
-            weight,
-            gender,
-            birth_date: birthDate,
-          }
-        : current,
+    queryClient.setQueryData(
+      ['profile', targetId],
+      (current: typeof profile) =>
+        current
+          ? {
+              ...current,
+              nickname,
+              avatar_url,
+              status_message,
+              weight,
+              gender,
+              birth_date: birthDate,
+            }
+          : current,
     );
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: ['profile', targetId] }),

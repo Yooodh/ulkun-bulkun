@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { useBackgroundColor } from '@/hooks/useBackgroundColor';
+import { useBackgroundColor } from '../../hooks/useBackgroundColor';
 
 import BackgroundColorButton from './BackgroundColor/BackgroundColorButton';
 import Canvas from './Canvas';

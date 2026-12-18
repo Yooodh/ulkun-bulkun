@@ -61,18 +61,6 @@ export const getBestRecord = (
 };
 
 /**
- * 모든 기록에서 스쿼트·벤치프레스·데드리프트 최고치를 합산한 3대 PR 계산
- */
-export const calculateTotalPR = (records: StrengthRecord[]): number => {
-  if (!records || records.length === 0) return 0;
-  return (
-    getBestRecord(records, 'squat').value +
-    getBestRecord(records, 'bench_press').value +
-    getBestRecord(records, 'deadlift').value
-  );
-};
-
-/**
  * 주 단위로 끊김 없는 연속 운동 기록 계산
  */
 export const calculateWeeklyStreak = (records: StrengthRecord[]): number => {

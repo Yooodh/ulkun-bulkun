@@ -1,21 +1,14 @@
 'use client';
 
-import { useState, useRef, ChangeEvent } from 'react';
-import { User } from '@supabase/supabase-js';
+import type { User } from '@supabase/supabase-js';
 import { Camera } from 'lucide-react';
-import { toast } from 'sonner';
 
 import Button from '@/components/shared/Button/Button';
 import Avatar from '@/components/shared/Avatar/Avatar';
 import Loading from '@/components/shared/Loading/Loading';
-import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
 import NicknameInput from '@/components/shared/NicknameInput/NicknameInput';
 
-import { useProfileUpdate } from '@/hooks/useProfileUpdate';
-import {
-  resolveResetNickname,
-  validateNickname,
-} from '@/utils/nicknameUtils';
+import { useProfileEdit } from './hooks/useProfileEdit';
 
 import styles from './ProfileEdit.module.scss';
 
@@ -51,233 +44,45 @@ export default function ProfileEdit({
   onUpdate,
   onEditingChange,
 }: ProfileEditProps) {
-  const [tempNickname, setTempNickname] = useState<string>(initialNickname);
-  const [tempStatus, setTempStatus] = useState<string>(initialStatus);
-  const [tempAvatar, setTempAvatar] = useState<string>(initialAvatar);
-  const [tempWeight, setTempWeight] = useState<string>(
-    initialWeight != null ? String(initialWeight) : '',
-  );
-  const [tempGender, setTempGender] = useState<'male' | 'female' | null>(
-    initialGender,
-  );
-  const [tempBirthDate, setTempBirthDate] = useState<string>(
-    initialBirthDate ?? '',
-  );
-
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const uploadedAvatarsRef = useRef<string[]>([]);
   const {
-    uploadImage,
-    deleteAvatar,
-    saveFullProfile,
-    resetProfile,
-    deleteAccount,
+    nickname: tempNickname,
+    setNickname: setTempNickname,
+    status: tempStatus,
+    setStatus: setTempStatus,
+    avatar: tempAvatar,
+    weight: tempWeight,
+    setWeight: setTempWeight,
+    gender: tempGender,
+    setGender: setTempGender,
+    birthDate: tempBirthDate,
+    setBirthDate: setTempBirthDate,
+    fileInputRef,
     uploading,
-  } = useProfileUpdate(user);
-
-  const handleFileChange = async (
-    e: ChangeEvent<HTMLInputElement>,
-  ): Promise<void> => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const publicUrl = await uploadImage(file);
-    if (publicUrl) {
-      if (tempAvatar !== initialAvatar && uploadedAvatarsRef.current.includes(tempAvatar)) {
-        await deleteAvatar(tempAvatar);
-        uploadedAvatarsRef.current = uploadedAvatarsRef.current.filter((url) => url !== tempAvatar);
-      }
-      uploadedAvatarsRef.current.push(publicUrl);
-      setTempAvatar(publicUrl);
-    }
-  };
-
-  const handleConfirmSave = (): void => {
-    const { normalizedNickname, errorMessage: nicknameError } =
-      validateNickname(tempNickname);
-    const trimmedStatus = tempStatus.trim();
-
-    if (nicknameError) {
-      toast.info(nicknameError, {
-        id: 'profile-edit-validation',
-      });
-      return;
-    }
-    if (trimmedStatus.length < 2) {
-      toast.info('상태 메시지는 최소 2글자 이상 입력해 주세요.', {
-        id: 'profile-edit-validation',
-      });
-      return;
-    }
-    if (trimmedStatus.length > 20) {
-      toast.info('상태 메시지는 최대 20글자까지 가능합니다.', {
-        id: 'profile-edit-validation',
-      });
-      return;
-    }
-
-    const parsedWeight = tempWeight.trim() !== '' ? Number(tempWeight) : null;
-    if (parsedWeight !== null) {
-      if (isNaN(parsedWeight) || parsedWeight < 30 || parsedWeight > 300) {
-        toast.info('체중은 30kg ~ 300kg 사이로 입력해 주세요.', {
-          id: 'profile-edit-validation',
-        });
-        return;
-      }
-    }
-
-    const trimmedBirthDate = tempBirthDate.trim();
-    if (trimmedBirthDate) {
-      const birth = new Date(trimmedBirthDate);
-      const today = new Date();
-      if (isNaN(birth.getTime()) || birth > today) {
-        toast.info('생년월일을 올바르게 입력해 주세요.', {
-          id: 'profile-edit-validation',
-        });
-        return;
-      }
-      const age = today.getFullYear() - birth.getFullYear();
-      if (age > 120 || age < 10) {
-        toast.info('생년월일을 다시 확인해 주세요.', {
-          id: 'profile-edit-validation',
-        });
-        return;
-      }
-    }
-
-    ConfirmToast(
-      '정말 변경하시겠습니까?',
-      async () => {
-        const success = await saveFullProfile(
-          normalizedNickname,
-          trimmedStatus,
-          tempAvatar,
-          initialIsPublic,
-          parsedWeight,
-          tempGender,
-          trimmedBirthDate || null,
-        );
-        if (success) {
-          if (initialAvatar && initialAvatar !== tempAvatar) await deleteAvatar(initialAvatar);
-          uploadedAvatarsRef.current = [];
-          await onUpdate(
-            normalizedNickname,
-            tempAvatar,
-            trimmedStatus,
-            parsedWeight,
-            tempGender,
-            trimmedBirthDate || null,
-          );
-          onEditingChange(false);
-          toast.success('프로필이 변경되었습니다!', {
-            id: 'profile-edit-save',
-          });
-        }
-      },
-      undefined,
-      'profile-edit-save-confirm',
-    );
-  };
-
-  const handleCancel = () => {
-    const isChanged =
-      tempNickname !== initialNickname ||
-      tempStatus !== initialStatus ||
-      tempAvatar !== initialAvatar ||
-      tempWeight !== (initialWeight != null ? String(initialWeight) : '') ||
-      tempGender !== initialGender ||
-      tempBirthDate !== (initialBirthDate ?? '');
-
-    if (isChanged) {
-      ConfirmToast(
-        '수정 중인 내용은 저장되지 않습니다. 취소하시겠습니까?',
-        async () => {
-          for (const avatar of uploadedAvatarsRef.current) await deleteAvatar(avatar);
-          uploadedAvatarsRef.current = [];
-          onEditingChange(false);
-        },
-        undefined,
-        'profile-edit-cancel-confirm',
-      );
-    } else {
-      onEditingChange(false);
-    }
-  };
-
-  const handleReset = (): void => {
-    ConfirmToast(
-      '프로필을 처음 상태로 초기화할까요?',
-      async () => {
-        const metadataNickname =
-          user.user_metadata?.full_name || user.user_metadata?.name;
-        const defaultNickname = resolveResetNickname(
-          metadataNickname,
-          initialNickname,
-        );
-        const success = await resetProfile(initialNickname);
-        if (success) {
-          for (const avatar of uploadedAvatarsRef.current) await deleteAvatar(avatar);
-          uploadedAvatarsRef.current = [];
-          if (initialAvatar && initialAvatar !== (user.user_metadata?.avatar_url || user.user_metadata?.picture || '')) {
-            await deleteAvatar(initialAvatar);
-          }
-          const defaultAvatar =
-            user.user_metadata?.avatar_url || user.user_metadata?.picture || '';
-          const defaultStatus = '울끈불끈!';
-          setTempNickname(defaultNickname);
-          setTempAvatar(defaultAvatar);
-          setTempStatus(defaultStatus);
-          setTempWeight('');
-          setTempGender(null);
-          setTempBirthDate('');
-          await onUpdate(
-            defaultNickname,
-            defaultAvatar,
-            defaultStatus,
-            null,
-            null,
-            null,
-          );
-          onEditingChange(false);
-          toast.success('프로필이 초기화되었습니다!', {
-            id: 'profile-edit-reset',
-          });
-        }
-      },
-      undefined,
-      'profile-edit-reset-confirm',
-    );
-  };
-
-  const handleDeleteAccount = (): void => {
-    ConfirmToast(
-      '정말 탈퇴하시겠습니까?',
-      () => {
-        ConfirmToast(
-          '모든 데이터가 삭제되며\n 복구할 수 없습니다.\n 정말 탈퇴하시겠습니까?',
-          async () => {
-            const success = await deleteAccount();
-            if (success) {
-              toast.success('탈퇴가 완료되었습니다.', {
-                id: 'profile-edit-delete',
-              });
-              setTimeout(() => {
-                window.location.href = '/';
-              }, 1200);
-            } else {
-              toast.error(
-                '탈퇴 처리 중 오류가 발생했습니다. 다시 시도해 주세요.',
-                { id: 'profile-edit-delete-error' },
-              );
-            }
-          },
-          undefined,
-          'profile-edit-delete-confirm-2',
-        );
-      },
-      undefined,
-      'profile-edit-delete-confirm-1',
-    );
-  };
+    handleFileChange,
+    handleSave,
+    handleCancel,
+    handleReset,
+    handleDeleteAccount,
+  } = useProfileEdit({
+    user,
+    initialNickname,
+    initialAvatar,
+    initialStatus,
+    initialIsPublic,
+    initialWeight,
+    initialGender,
+    initialBirthDate,
+    onUpdate: (values) =>
+      onUpdate(
+        values.nickname,
+        values.avatar,
+        values.status,
+        values.weight,
+        values.gender,
+        values.birthDate,
+      ),
+    onEditingChange,
+  });
 
   return (
     <div className={styles.editContainer}>
@@ -398,7 +203,7 @@ export default function ProfileEdit({
         <Button variant='ligray' size='md' onClick={handleCancel}>
           취소
         </Button>
-        <Button variant='blue' size='md' onClick={handleConfirmSave}>
+        <Button variant='blue' size='md' onClick={handleSave}>
           저장
         </Button>
       </div>

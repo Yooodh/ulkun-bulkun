@@ -5,7 +5,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { supabase } from '@/lib/client/supabase';
-import type { ProfileData } from '@/hooks/useProfile';
+
+import type { ProfileData } from '@/types/profile';
 
 export function useBackgroundColor(
   userId: string | undefined,
