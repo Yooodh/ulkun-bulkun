@@ -2,11 +2,12 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 
-import { useAuth } from './useAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 import { supabase } from '@/lib/client/supabase';
 
-import { RecordFormState, StrengthRecord, WeightField } from '@/types/record';
+import type { StrengthRecord, WeightField } from '@/types/record';
+import type { RecordFormState } from '../types';
 
 type UseRecordFormOptions = {
   onSuccess?: () => void;
