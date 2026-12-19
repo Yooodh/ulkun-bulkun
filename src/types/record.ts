@@ -15,17 +15,4 @@ export type StrengthRecord = {
   ohp_reps: number;
 };
 
-export type RecordInput = Omit<StrengthRecord, 'id' | 'user_id' | 'created_at'>;
-
-export type RecordFormState = {
-  squat: string;
-  deadlift: string;
-  bench_press: string;
-  ohp: string;
-  squat_reps: string;
-  deadlift_reps: string;
-  bench_press_reps: string;
-  ohp_reps: string;
-};
-
 export type WeightField = 'squat' | 'deadlift' | 'bench_press' | 'ohp';

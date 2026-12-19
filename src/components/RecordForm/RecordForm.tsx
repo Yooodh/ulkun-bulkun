@@ -5,9 +5,12 @@ import { toast } from 'sonner';
 
 import Button from '@/components/shared/Button/Button';
 
-import { useRecordForm } from '@/hooks/useRecordForm';
+import { useRecordForm } from './hooks/useRecordForm';
 
-import { blockInvalidNumberChars, stopWheelChange } from '@/utils/inputUtils';
+import {
+  blockInvalidNumberChars,
+  stopWheelChange,
+} from './utils/numberInputUtils';
 
 import { LIFTS } from '@/constants/lifts';
 
