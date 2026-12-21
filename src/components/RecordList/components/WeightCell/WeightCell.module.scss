@@ -1,0 +1,117 @@
+@use '../../../../styles' as *;
+
+.weightCell {
+  position: relative;
+
+  .weightWithTooltip {
+    position: relative;
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: help;
+
+    @media (min-width: 769px) {
+      &:hover .tooltip,
+      &:focus-visible .tooltip {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+  }
+
+  .tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) translateY(3px) scale(0.96);
+    background: var(--color-bg-primary);
+    border: 3px solid var(--color-border-primary);
+    color: var(--color-text-primary);
+    padding: 2px 8px;
+    border-radius: $radius-main;
+    @include font-body;
+    display: grid;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.16s ease-out,
+      transform 0.16s ease-out;
+
+    > span:first-child {
+      color: var(--color-text-secondary);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 8px solid transparent;
+      border-top-color: var(--color-border-primary);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .weightCell {
+    overflow: hidden;
+
+    .weightWithTooltip {
+      position: static;
+      cursor: pointer;
+      touch-action: manipulation;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    .tooltip {
+      inset: 0;
+      z-index: 1;
+      align-content: center;
+      justify-items: center;
+      transform: translateY(100%);
+      border: 0;
+      border-radius: 0;
+      background: var(--color-bg-tint);
+      opacity: 1;
+      visibility: hidden;
+      transition:
+        transform 0.28s ease-out,
+        visibility 0s linear 0.28s;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    &.open .tooltip {
+      transform: translateY(0);
+      visibility: visible;
+      transition:
+        transform 0.28s ease-out,
+        visibility 0s;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weightCell .tooltip,
+  .weightCell.open .tooltip {
+    transition: none;
+  }
+}
