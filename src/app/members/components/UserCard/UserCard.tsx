@@ -12,9 +12,13 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { usePressNavigate } from '@/hooks/usePressNavigate';
 
 import { formatDate } from '@/utils/dateUtils';
-import { getDisplayDate, getCombinedTotalFromUser } from '@/utils/recordUtils';
 
-import { UserSummary } from '@/types/user';
+import {
+  getDisplayDate,
+  getCombinedTotalFromUser,
+} from '../../utils/memberDisplayUtils';
+
+import type { UserSummary } from '../../types';
 
 import styles from './UserCard.module.scss';
 
