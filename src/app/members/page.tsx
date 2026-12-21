@@ -9,13 +9,14 @@ import NavBar from '@/components/shared/NavBar/NavBar';
 import Pagination from '@/components/shared/Pagination/Pagination';
 
 import { useAuth } from '@/hooks/useAuth';
-import { useMySubscribers } from '@/hooks/useMySubscribers';
-import { useMySubscriptions } from '@/hooks/useMySubscriptions';
-import { useUsers } from '@/hooks/useUsers';
-
-import { UserSummary } from '@/types/user';
 
 import UserCard from './components/UserCard/UserCard';
+
+import { useMySubscribers } from './hooks/useMySubscribers';
+import { useMySubscriptions } from './hooks/useMySubscriptions';
+import { useUsers } from './hooks/useUsers';
+
+import type { UserSummary } from './types';
 
 import styles from './Members.module.scss';
 
