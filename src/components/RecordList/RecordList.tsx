@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
-import styles from './RecordList.module.scss';
-
 import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
 import Pagination from '@/components/shared/Pagination/Pagination';
 import Loading from '@/components/shared/Loading/Loading';
@@ -16,56 +14,20 @@ import { useProfile } from '@/hooks/useProfile';
 import { useAuth } from '@/hooks/useAuth';
 
 import { formatDate } from '@/utils/dateUtils';
-import { calc1RM } from '@/utils/recordUtils';
 
 import { LIFTS } from '@/constants/lifts';
 
 import { StrengthRecord } from '@/types/record';
+
+import WeightCell from './components/WeightCell/WeightCell';
+
+import styles from './RecordList.module.scss';
 
 type RecordListProps = {
   userId?: string;
 };
 
 const PAGE_SIZE = 7;
-
-type RepsTooltipProps = {
-  weight: number | null;
-  reps: number;
-  label: string;
-  className?: string;
-};
-
-function WeightCell({ weight, reps, label, className }: RepsTooltipProps) {
-  if (weight === null || weight === undefined)
-    return (
-      <td data-label={label} className={className}>
-        -
-      </td>
-    );
-
-  if (weight === 0) {
-    return (
-      <td data-label={label} className={className}>
-        -
-      </td>
-    );
-  }
-
-  return (
-    <td
-      data-label={label}
-      className={`${styles.weightCell} ${className ?? ''}`}
-    >
-      <span className={styles.weightWithTooltip} tabIndex={0}>
-        {weight}kg
-        <span className={styles.tooltip}>
-          <span>{reps}회</span>
-          <span>추정 {calc1RM(weight, reps)}kg</span>
-        </span>
-      </span>
-    </td>
-  );
-}
 
 export default function RecordList({ userId }: RecordListProps) {
   const listContainerRef = useRef<HTMLDivElement>(null);
