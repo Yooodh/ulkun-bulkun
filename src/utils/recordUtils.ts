@@ -1,5 +1,4 @@
 import { StrengthRecord } from '@/types/record';
-import { UserSummary } from '@/types/user';
 
 /**
  * 특정 날짜의 ISO 8601 기준 연도-주차 정보 반환
@@ -112,34 +111,6 @@ export const getDisplayPR = (
     getPrivacyGuard(isPublic) ??
     (!maxTotal || maxTotal === 0 ? '기록 없음' : `${maxTotal}kg`)
   );
-};
-
-/**
- * 공개 여부에 따라 포맷팅된 마지막 활동일 텍스트 반환
- */
-export const getDisplayDate = (
-  isPublic: boolean | undefined,
-  lastActivity: string,
-  formatter: (date: string) => string,
-): string => {
-  return (
-    getPrivacyGuard(isPublic) ??
-    (!lastActivity ? '없음' : formatter(lastActivity))
-  );
-};
-
-/**
- * UserSummary로부터 3대 합계 텍스트 반환
- */
-export const getCombinedTotalFromUser = (user: UserSummary): string => {
-  const guard = getPrivacyGuard(user.is_public);
-  if (guard) return guard;
-
-  const total =
-    (user.max_squat ?? 0) + (user.max_bench ?? 0) + (user.max_deadlift ?? 0);
-  if (total > 0) return `${total}kg`;
-  if (user.max_total) return `${user.max_total}kg`;
-  return '기록 없음';
 };
 
 /**

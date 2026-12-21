@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { supabase } from '@/lib/client/supabase';
 
-import { UserSummary, ProfileWithRecords } from '@/types/user';
+import type { UserSummary, ProfileWithRecords } from '../types';
 
 async function fetchUsers(): Promise<UserSummary[]> {
   const { data, error } = await supabase
