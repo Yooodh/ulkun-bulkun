@@ -2,16 +2,17 @@
 
 import { useMemo } from 'react';
 
-import styles from './StatsSection.module.scss';
-
 import Loading from '@/components/shared/Loading/Loading';
 
 import { formatDate } from '@/utils/dateUtils';
-import { getBestRecord, calculateWeeklyStreak } from '@/utils/recordUtils';
 
 import { LIFTS } from '@/constants/lifts';
 
 import { StrengthRecord } from '@/types/record';
+
+import { getBestRecord, calculateWeeklyStreak } from '../../utils/profileUtils';
+
+import styles from './StatsSection.module.scss';
 
 type StatsSectionProps = {
   records: StrengthRecord[];
