@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import {
-  getSeoulDayEnd,
-  parseDateValue,
-  toSeoulInputDate,
-} from '@/utils/dateUtils';
+import { parseDateValue, toSeoulInputDate } from '@/utils/dateUtils';
+
+import { getSeoulDayEnd } from '../utils/chartDateUtils';
 
 type TimedPoint = { timestamp: number };
 type Range = { startIndex: number; endIndex: number };

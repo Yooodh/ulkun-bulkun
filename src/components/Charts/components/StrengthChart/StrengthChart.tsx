@@ -15,12 +15,12 @@ import { useRecords } from '@/hooks/useRecords';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 
-import { useBestRecords } from '@/components/Charts/hooks/useBestRecords';
-
 import { LIFTS } from '@/constants/lifts';
 
 import ChartState from '../ChartState/ChartState';
 import ChartTooltip from '../ChartTooltip/ChartTooltip';
+
+import { useBestRecords } from '../../hooks/useBestRecords';
 
 import {
   getLiftColor,

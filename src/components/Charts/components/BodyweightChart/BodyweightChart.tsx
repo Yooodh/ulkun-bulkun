@@ -20,14 +20,14 @@ import { useRecords } from '@/hooks/useRecords';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 
-import { calculateAge } from '@/utils/dateUtils';
-
-import { useBestRecords } from '@/components/Charts/hooks/useBestRecords';
-
 import { LIFTS } from '@/constants/lifts';
 
 import ChartState, { type ChartEmptyState } from '../ChartState/ChartState';
 import ChartTooltip from '../ChartTooltip/ChartTooltip';
+
+import { useBestRecords } from '../../hooks/useBestRecords';
+
+import { calculateAge } from '../../utils/chartDateUtils';
 
 import {
   getLiftColor,

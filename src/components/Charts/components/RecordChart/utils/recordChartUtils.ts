@@ -1,7 +1,9 @@
 import { LIFTS } from '@/constants/lifts';
 
 import { calc1RM } from '@/utils/recordUtils';
-import { formatLongDate, parseDateValue } from '@/utils/dateUtils';
+import { parseDateValue } from '@/utils/dateUtils';
+
+import { formatLongDate } from '../../../utils/chartDateUtils';
 
 import type { StrengthRecord, WeightField } from '@/types/record';
 

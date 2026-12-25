@@ -12,7 +12,7 @@ export const parseDateValue = (dateString: string) => {
   return new Date(dateString);
 };
 
-const toValidDate = (dateString: string | Date) => {
+export const toValidDate = (dateString: string | Date) => {
   if (!dateString) return null;
 
   const date =
@@ -37,26 +37,6 @@ export const formatDate = (dateString: string | Date) => {
   return formatted.replace(/\.$/, '');
 };
 
-/** 서울 시간대 기준 'YYYY년 M월 D일' 형식으로 변환하는 함수 */
-export const formatLongDate = (dateString: string | Date) => {
-  const date = toValidDate(dateString);
-  if (!date) return '-';
-
-  return new Intl.DateTimeFormat('ko-KR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'Asia/Seoul',
-  }).format(date);
-};
-
-/** 서울 시간대 기준 하루의 마지막 시각을 반환하는 함수 */
-export const getSeoulDayEnd = (dateString: string) => {
-  return new Date(
-    parseDateValue(dateString).getTime() + 24 * 60 * 60 * 1000 - 1,
-  );
-};
-
 /** Date 객체를 서울 시간대의 'YYYY-MM-DD' 형식으로 변환하는 함수 */
 export const toSeoulInputDate = (date: Date = new Date()) => {
   if (Number.isNaN(date.getTime())) return '';
@@ -77,28 +57,4 @@ export const toSeoulInputDate = (date: Date = new Date()) => {
 export const toInputDate = (dateString: string | Date) => {
   const date = toValidDate(dateString);
   return date ? toSeoulInputDate(date) : '';
-};
-
-/** 서울 날짜 기준으로 만 나이를 계산하는 함수 */
-export const calculateAge = (birthDate: string): number => {
-  if (!birthDate) return 0;
-
-  const [year, month, day] = birthDate.split(/[-/.]/).map(Number);
-
-  if (!year || !month || !day) return 0;
-
-  const [currentYear, currentMonth, currentDay] = toSeoulInputDate()
-    .split('-')
-    .map(Number);
-
-  let age = currentYear - year;
-
-  const isBeforeBirthday =
-    currentMonth < month || (currentMonth === month && currentDay < day);
-
-  if (isBeforeBirthday) {
-    age--;
-  }
-
-  return Math.max(0, age);
 };

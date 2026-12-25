@@ -30,10 +30,6 @@ import DropdownSelect from '@/components/shared/DropdownSelect/DropdownSelect';
 import { useRecords } from '@/hooks/useRecords';
 import { useProfile } from '@/hooks/useProfile';
 import { useAuth } from '@/hooks/useAuth';
-import {
-  RANGE_OPTIONS,
-  useRecordChartRange,
-} from '@/components/Charts/hooks/useRecordChartRange';
 
 import {
   formatDate,
@@ -43,9 +39,12 @@ import {
 
 import { LIFTS } from '@/constants/lifts';
 
-import { COLORS } from '../../constants/strengthStandards';
-
 import ChartState from '../ChartState/ChartState';
+
+import {
+  RANGE_OPTIONS,
+  useRecordChartRange,
+} from '../../hooks/useRecordChartRange';
 
 import {
   buildRecordChartData,
@@ -53,6 +52,8 @@ import {
   type ChartDataPoint,
   type ChartSeriesKey,
 } from './utils/recordChartUtils';
+
+import { COLORS } from '../../constants/strengthStandards';
 
 import styles from './RecordChart.module.scss';
 
