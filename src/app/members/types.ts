@@ -12,6 +12,14 @@ export type UserSummary = {
   gender: 'male' | 'female' | null;
 };
 
+export type FilterType = 'all' | 'subscribed' | 'subscribers';
+export type GenderGroupKey = 'male' | 'female' | 'unknown';
+
+export type EmptyContent = {
+  message: string;
+  subMessage?: string;
+};
+
 export type ProfileWithRecords = {
   id: string;
   nickname: string | null;
