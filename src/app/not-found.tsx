@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import NavBar from '@/components/shared/NavBar/NavBar';
+import NavBar from '@/shared/components/NavBar/NavBar';
 
 import styles from './not-found.module.scss';
 

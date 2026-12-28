@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
+import { ConfirmToast } from '@/shared/components/ConfirmToast/ConfirmToast';
 
 import styles from './BackgroundColorButton.module.scss';
 

@@ -5,8 +5,8 @@ import NoticeModal from '@/components/NoticeModal/NoticeModal';
 import NicknameGate from '@/components/NicknameGate/NicknameGate';
 import InstallBanner from '@/components/InstallBanner/InstallBanner';
 
-import ThemedToaster from '@/components/shared/ThemedToaster/ThemedToaster';
-import ScrollToTopButton from '@/components/shared/ScrollToTopButton/ScrollToTopButton';
+import ThemedToaster from '@/shared/components/ThemedToaster/ThemedToaster';
+import ScrollToTopButton from '@/shared/components/ScrollToTopButton/ScrollToTopButton';
 
 import AppRuntime from '@/providers/AppRuntime';
 import AuthProvider from '@/providers/AuthProvider';

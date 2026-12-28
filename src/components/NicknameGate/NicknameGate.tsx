@@ -6,12 +6,12 @@ import { toast } from 'sonner';
 
 import { supabase } from '@/lib/client/supabase';
 
-import Button from '@/components/shared/Button/Button';
-import Loading from '@/components/shared/Loading/Loading';
-import NicknameInput from '@/components/shared/NicknameInput/NicknameInput';
+import Button from '@/shared/components/Button/Button';
+import Loading from '@/shared/components/Loading/Loading';
+import NicknameInput from '@/shared/components/NicknameInput/NicknameInput';
 
-import { useAuth } from '@/hooks/useAuth';
-import { useProfile } from '@/hooks/useProfile';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useProfile } from '@/shared/hooks/useProfile';
 
 import {
   isValidNickname,
@@ -19,7 +19,7 @@ import {
   NICKNAME_MAX_LENGTH,
   NICKNAME_MIN_LENGTH,
   validateNickname,
-} from '@/utils/nicknameUtils';
+} from '@/shared/utils/nicknameUtils';
 
 import styles from './NicknameGate.module.scss';
 
@@ -175,8 +175,8 @@ function NicknameSetup({
           <h1>닉네임을 설정해 주세요</h1>
           <p>
             계속하려면 닉네임 설정이 필요해요. 한글, 영문, 숫자를{' '}
-            {NICKNAME_MIN_LENGTH}~{NICKNAME_MAX_LENGTH}자로
-            입력할 수 있고 영문은 소문자로 저장됩니다.
+            {NICKNAME_MIN_LENGTH}~{NICKNAME_MAX_LENGTH}자로 입력할 수 있고
+            영문은 소문자로 저장됩니다.
           </p>
           <form className={styles.form} onSubmit={handleSubmit}>
             <NicknameInput

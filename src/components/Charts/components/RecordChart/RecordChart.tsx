@@ -24,20 +24,20 @@ import type {
   ValueType,
 } from 'recharts/types/component/DefaultTooltipContent';
 
-import Button from '@/components/shared/Button/Button';
-import DropdownSelect from '@/components/shared/DropdownSelect/DropdownSelect';
+import Button from '@/shared/components/Button/Button';
+import DropdownSelect from '@/shared/components/DropdownSelect/DropdownSelect';
 
-import { useRecords } from '@/hooks/useRecords';
-import { useProfile } from '@/hooks/useProfile';
-import { useAuth } from '@/hooks/useAuth';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useRecords } from '@/shared/hooks/useRecords';
+import { useProfile } from '@/shared/hooks/useProfile';
 
 import {
   formatDate,
   parseDateValue,
   toSeoulInputDate,
-} from '@/utils/dateUtils';
+} from '@/shared/utils/dateUtils';
 
-import { LIFTS } from '@/constants/lifts';
+import { LIFTS } from '@/shared/constants/lifts';
 
 import ChartState from '../ChartState/ChartState';
 

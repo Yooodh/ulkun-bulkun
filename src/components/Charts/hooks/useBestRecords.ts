@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 
-import { LIFTS } from '@/constants/lifts';
+import { LIFTS } from '@/shared/constants/lifts';
 
-import type { StrengthRecord, WeightField } from '@/types/record';
+import type { StrengthRecord, WeightField } from '@/shared/types/record';
 
 import { getBest1RM } from '../utils/bestRecords';
 

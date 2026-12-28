@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import Image from 'next/image';
 
-import Button from '@/components/shared/Button/Button';
+import Button from '@/shared/components/Button/Button';
 
 import styles from './error.module.scss';
 

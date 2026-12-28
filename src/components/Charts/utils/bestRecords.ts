@@ -1,6 +1,6 @@
-import { calc1RM } from '@/utils/recordUtils';
+import { calc1RM } from '@/shared/utils/recordUtils';
 
-import type { StrengthRecord, WeightField } from '@/types/record';
+import type { StrengthRecord, WeightField } from '@/shared/types/record';
 
 type LiftRepsField = Extract<keyof StrengthRecord, `${WeightField}_reps`>;
 

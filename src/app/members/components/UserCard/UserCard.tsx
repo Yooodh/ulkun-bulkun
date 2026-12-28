@@ -3,15 +3,15 @@
 import Link from 'next/link';
 import { UserRoundCheck } from 'lucide-react';
 
-import Avatar from '@/components/shared/Avatar/Avatar';
-import GenderBadge from '@/components/shared/GenderBadge/GenderBadge';
-import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
+import Avatar from '@/shared/components/Avatar/Avatar';
+import GenderBadge from '@/shared/components/GenderBadge/GenderBadge';
+import { ConfirmToast } from '@/shared/components/ConfirmToast/ConfirmToast';
 
-import { useAuth } from '@/hooks/useAuth';
-import { useSubscription } from '@/hooks/useSubscription';
-import { usePressNavigate } from '@/hooks/usePressNavigate';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useSubscription } from '@/shared/hooks/useSubscription';
+import { usePressNavigate } from '@/shared/hooks/usePressNavigate';
 
-import { formatDate } from '@/utils/dateUtils';
+import { formatDate } from '@/shared/utils/dateUtils';
 
 import {
   getDisplayDate,

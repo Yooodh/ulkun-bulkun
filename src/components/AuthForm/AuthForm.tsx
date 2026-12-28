@@ -5,12 +5,12 @@ import { toast } from 'sonner';
 
 import styles from './AuthForm.module.scss';
 
-import Button from '@/components/shared/Button/Button';
-import Loading from '@/components/shared/Loading/Loading';
-import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
+import Button from '@/shared/components/Button/Button';
+import Loading from '@/shared/components/Loading/Loading';
+import { ConfirmToast } from '@/shared/components/ConfirmToast/ConfirmToast';
 
-import { useAuth } from '@/hooks/useAuth';
-import { useProfile } from '@/hooks/useProfile';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useProfile } from '@/shared/hooks/useProfile';
 
 export default function AuthForm() {
   const { user, loading: authLoading, signInWithGoogle, signOut } = useAuth();

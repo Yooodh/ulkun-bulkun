@@ -4,14 +4,14 @@ import { notFound, useParams, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 
-import NavBar from '@/components/shared/NavBar/NavBar';
+import NavBar from '@/shared/components/NavBar/NavBar';
+
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useProfile, useProfileByNickname } from '@/shared/hooks/useProfile';
 
 import Charts from '@/components/Charts';
 import Profile from '@/components/Profile';
 import RecordList from '@/components/RecordList/RecordList';
-
-import { useProfile, useProfileByNickname } from '@/hooks/useProfile';
-import { useAuth } from '@/hooks/useAuth';
 
 import styles from './MemberDetail.module.scss';
 

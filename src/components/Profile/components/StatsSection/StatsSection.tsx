@@ -2,13 +2,13 @@
 
 import { useMemo } from 'react';
 
-import Loading from '@/components/shared/Loading/Loading';
+import Loading from '@/shared/components/Loading/Loading';
 
-import { formatDate } from '@/utils/dateUtils';
+import { formatDate } from '@/shared/utils/dateUtils';
 
-import { LIFTS } from '@/constants/lifts';
+import { LIFTS } from '@/shared/constants/lifts';
 
-import { StrengthRecord } from '@/types/record';
+import { StrengthRecord } from '@/shared/types/record';
 
 import { getBestRecord, calculateWeeklyStreak } from '../../utils/profileUtils';
 

@@ -6,7 +6,10 @@ import { toast } from 'sonner';
 
 import { supabase } from '@/lib/client/supabase';
 
-import { resolveResetNickname, validateNickname } from '@/utils/nicknameUtils';
+import {
+  resolveResetNickname,
+  validateNickname,
+} from '@/shared/utils/nicknameUtils';
 
 const isNicknameConflict = (
   error: { code?: string; details?: string; message?: string } | null,

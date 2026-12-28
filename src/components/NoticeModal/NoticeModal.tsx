@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
-import Button from '@/components/shared/Button/Button';
-
 import {
   fetchNotice,
   NOTICE_STORAGE_KEY,
   type Notice,
 } from '@/lib/client/notice';
+
+import Button from '@/shared/components/Button/Button';
 
 import styles from './NoticeModal.module.scss';
 

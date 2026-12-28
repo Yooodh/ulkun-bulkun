@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { calc1RM } from '@/utils/recordUtils';
+import { calc1RM } from '@/shared/utils/recordUtils';
 
 import styles from './WeightCell.module.scss';
 

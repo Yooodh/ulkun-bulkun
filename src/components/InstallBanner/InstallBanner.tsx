@@ -4,9 +4,9 @@ import Image from 'next/image';
 import { useEffect, useState, useCallback } from 'react';
 import { SquareArrowUp, ArrowRight, X } from 'lucide-react';
 
-import styles from './InstallBanner.module.scss';
+import Button from '@/shared/components/Button/Button';
 
-import Button from '@/components/shared/Button/Button';
+import styles from './InstallBanner.module.scss';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;

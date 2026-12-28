@@ -4,12 +4,14 @@ import { useRef, useState, type ChangeEvent } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { toast } from 'sonner';
 
-import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
-import { useProfileUpdate } from '@/components/Profile/hooks/useProfileUpdate';
+import { ConfirmToast } from '@/shared/components/ConfirmToast/ConfirmToast';
+
 import {
   resolveResetNickname,
   validateNickname,
-} from '@/utils/nicknameUtils';
+} from '@/shared/utils/nicknameUtils';
+
+import { useProfileUpdate } from '@/components/Profile/hooks/useProfileUpdate';
 
 export type ProfileEditValues = {
   nickname: string;
@@ -72,7 +74,10 @@ export function useProfileEdit({
     const publicUrl = await uploadImage(file);
     if (!publicUrl) return;
 
-    if (avatar !== initialAvatar && uploadedAvatarsRef.current.includes(avatar)) {
+    if (
+      avatar !== initialAvatar &&
+      uploadedAvatarsRef.current.includes(avatar)
+    ) {
       await deleteAvatar(avatar);
       uploadedAvatarsRef.current = uploadedAvatarsRef.current.filter(
         (url) => url !== avatar,
