@@ -2,7 +2,7 @@ import {
   parseDateValue,
   toSeoulInputDate,
   toValidDate,
-} from '@/utils/dateUtils';
+} from '@/shared/utils/dateUtils';
 
 /** 서울 시간대 기준 'YYYY년 M월 D일' 형식으로 변환 */
 export const formatLongDate = (dateString: string | Date) => {

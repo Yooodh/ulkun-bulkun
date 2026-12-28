@@ -13,7 +13,7 @@ import {
   MoonIcon,
 } from 'lucide-react';
 
-import Button from '@/components/shared/Button/Button';
+import Button from '@/shared/components/Button/Button';
 
 import styles from './ActionsSection.module.scss';
 

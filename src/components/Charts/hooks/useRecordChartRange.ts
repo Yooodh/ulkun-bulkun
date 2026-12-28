@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { parseDateValue, toSeoulInputDate } from '@/utils/dateUtils';
+import { parseDateValue, toSeoulInputDate } from '@/shared/utils/dateUtils';
 
 import { getSeoulDayEnd } from '../utils/chartDateUtils';
 

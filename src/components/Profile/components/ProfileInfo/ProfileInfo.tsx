@@ -1,7 +1,7 @@
 'use client';
 
-import Avatar from '@/components/shared/Avatar/Avatar';
-import GenderBadge from '@/components/shared/GenderBadge/GenderBadge';
+import Avatar from '@/shared/components/Avatar/Avatar';
+import GenderBadge from '@/shared/components/GenderBadge/GenderBadge';
 
 import styles from './ProfileInfo.module.scss';
 

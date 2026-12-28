@@ -2,9 +2,9 @@
 
 import type { ReactNode } from 'react';
 
-import { useAuth } from '@/hooks/useAuth';
-import { useGoogleAvatarMigration } from '@/hooks/useGoogleAvatarMigration';
-import { usePushNotification } from '@/hooks/usePushNotification';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { usePushNotification } from '@/shared/hooks/usePushNotification';
+import { useGoogleAvatarMigration } from '@/shared/hooks/useGoogleAvatarMigration';
 
 export default function AppRuntime({ children }: { children: ReactNode }) {
   const { user } = useAuth();

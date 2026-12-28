@@ -11,11 +11,11 @@ import {
 } from 'recharts';
 import { InfoIcon } from 'lucide-react';
 
-import { useRecords } from '@/hooks/useRecords';
-import { useAuth } from '@/hooks/useAuth';
-import { useProfile } from '@/hooks/useProfile';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useProfile } from '@/shared/hooks/useProfile';
+import { useRecords } from '@/shared/hooks/useRecords';
 
-import { LIFTS } from '@/constants/lifts';
+import { LIFTS } from '@/shared/constants/lifts';
 
 import ChartState from '../ChartState/ChartState';
 import ChartTooltip from '../ChartTooltip/ChartTooltip';

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { usePressNavigate } from '@/hooks/usePressNavigate';
+import { usePressNavigate } from '@/shared/hooks/usePressNavigate';
 
 import styles from './NavBar.module.scss';
 

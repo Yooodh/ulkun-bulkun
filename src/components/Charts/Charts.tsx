@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { LineChart, Radar, Weight } from 'lucide-react';
 
-import Button from '@/components/shared/Button/Button';
+import Button from '@/shared/components/Button/Button';
 
-import { useAuth } from '@/hooks/useAuth';
-import { useProfile } from '@/hooks/useProfile';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useProfile } from '@/shared/hooks/useProfile';
 
 import RecordChart from './components/RecordChart/RecordChart';
 import StrengthChart from './components/StrengthChart/StrengthChart';

@@ -3,10 +3,10 @@
 import type { User } from '@supabase/supabase-js';
 import { Camera } from 'lucide-react';
 
-import Button from '@/components/shared/Button/Button';
-import Avatar from '@/components/shared/Avatar/Avatar';
-import Loading from '@/components/shared/Loading/Loading';
-import NicknameInput from '@/components/shared/NicknameInput/NicknameInput';
+import Button from '@/shared/components/Button/Button';
+import Avatar from '@/shared/components/Avatar/Avatar';
+import Loading from '@/shared/components/Loading/Loading';
+import NicknameInput from '@/shared/components/NicknameInput/NicknameInput';
 
 import { useProfileEdit } from './hooks/useProfileEdit';
 

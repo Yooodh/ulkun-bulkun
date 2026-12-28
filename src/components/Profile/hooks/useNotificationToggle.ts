@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 
 import { supabase } from '@/lib/client/supabase';
 
-import { subscribeAndSave } from '@/utils/pushSubscriptionUtils';
+import { subscribeAndSave } from '@/shared/utils/pushSubscriptionUtils';
 
 export function useNotificationToggle(userId?: string | null) {
   const [isNotificationOn, setIsNotificationOn] = useState<boolean>(true);

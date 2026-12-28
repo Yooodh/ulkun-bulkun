@@ -1,4 +1,4 @@
-import type { StrengthRecord } from '@/types/record';
+import type { StrengthRecord } from '@/shared/types/record';
 
 /** 특정 날짜의 ISO 8601 기준 연도-주차 정보 반환 */
 const getYearWeek = (dateStr: string): string => {

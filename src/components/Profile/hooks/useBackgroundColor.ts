@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 
 import { supabase } from '@/lib/client/supabase';
 
-import type { ProfileData } from '@/types/profile';
+import type { ProfileData } from '@/shared/types/profile';
 
 export function useBackgroundColor(
   userId: string | undefined,

@@ -3,7 +3,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import Button from '@/components/shared/Button/Button';
+import Button from '@/shared/components/Button/Button';
 
 import { useRecordForm } from './hooks/useRecordForm';
 
@@ -12,7 +12,7 @@ import {
   stopWheelChange,
 } from './utils/numberInputUtils';
 
-import { LIFTS } from '@/constants/lifts';
+import { LIFTS } from '@/shared/constants/lifts';
 
 import styles from './RecordForm.module.scss';
 

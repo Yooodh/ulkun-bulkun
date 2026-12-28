@@ -2,13 +2,13 @@
 
 import { useMemo, useState } from 'react';
 
-import Button from '@/components/shared/Button/Button';
-import Empty from '@/components/shared/Empty/Empty';
-import Loading from '@/components/shared/Loading/Loading';
-import NavBar from '@/components/shared/NavBar/NavBar';
-import Pagination from '@/components/shared/Pagination/Pagination';
+import Button from '@/shared/components/Button/Button';
+import Empty from '@/shared/components/Empty/Empty';
+import Loading from '@/shared/components/Loading/Loading';
+import NavBar from '@/shared/components/NavBar/NavBar';
+import Pagination from '@/shared/components/Pagination/Pagination';
 
-import { useAuth } from '@/hooks/useAuth';
+import { useAuth } from '@/shared/hooks/useAuth';
 
 import UserCard from './components/UserCard/UserCard';
 

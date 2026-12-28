@@ -1,7 +1,7 @@
 import {
   NICKNAME_MAX_LENGTH,
   NICKNAME_PLACEHOLDER,
-} from '@/utils/nicknameUtils';
+} from '@/shared/utils/nicknameUtils';
 
 import styles from './NicknameInput.module.scss';
 

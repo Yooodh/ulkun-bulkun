@@ -3,21 +3,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
-import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
-import Pagination from '@/components/shared/Pagination/Pagination';
-import Loading from '@/components/shared/Loading/Loading';
-import Button from '@/components/shared/Button/Button';
-import Empty from '@/components/shared/Empty/Empty';
+import { ConfirmToast } from '@/shared/components/ConfirmToast/ConfirmToast';
+import Pagination from '@/shared/components/Pagination/Pagination';
+import Loading from '@/shared/components/Loading/Loading';
+import Button from '@/shared/components/Button/Button';
+import Empty from '@/shared/components/Empty/Empty';
 
-import { useRecords } from '@/hooks/useRecords';
-import { useProfile } from '@/hooks/useProfile';
-import { useAuth } from '@/hooks/useAuth';
+import { useRecords } from '@/shared/hooks/useRecords';
+import { useProfile } from '@/shared/hooks/useProfile';
+import { useAuth } from '@/shared/hooks/useAuth';
 
-import { formatDate } from '@/utils/dateUtils';
+import { formatDate } from '@/shared/utils/dateUtils';
 
-import { LIFTS } from '@/constants/lifts';
+import { LIFTS } from '@/shared/constants/lifts';
 
-import { StrengthRecord } from '@/types/record';
+import { StrengthRecord } from '@/shared/types/record';
 
 import WeightCell from './components/WeightCell/WeightCell';
 

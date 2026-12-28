@@ -1,11 +1,11 @@
-import { LIFTS } from '@/constants/lifts';
+import { calc1RM } from '@/shared/utils/recordUtils';
+import { parseDateValue } from '@/shared/utils/dateUtils';
 
-import { calc1RM } from '@/utils/recordUtils';
-import { parseDateValue } from '@/utils/dateUtils';
+import { LIFTS } from '@/shared/constants/lifts';
+
+import type { StrengthRecord, WeightField } from '@/shared/types/record';
 
 import { formatLongDate } from '../../../utils/chartDateUtils';
-
-import type { StrengthRecord, WeightField } from '@/types/record';
 
 export type ChartDataPoint = StrengthRecord & {
   fullDate: string;

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-import Loading from '@/components/shared/Loading/Loading';
-import Empty from '@/components/shared/Empty/Empty';
+import Loading from '@/shared/components/Loading/Loading';
+import Empty from '@/shared/components/Empty/Empty';
 
 import styles from './ChartState.module.scss';
 

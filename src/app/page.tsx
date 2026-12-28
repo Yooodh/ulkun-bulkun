@@ -10,16 +10,16 @@ import {
 } from 'react';
 import { ClipboardList, UserRound } from 'lucide-react';
 
-import Empty from '@/components/shared/Empty/Empty';
-import NavBar from '@/components/shared/NavBar/NavBar';
-import Button from '@/components/shared/Button/Button';
+import Empty from '@/shared/components/Empty/Empty';
+import NavBar from '@/shared/components/NavBar/NavBar';
+import Button from '@/shared/components/Button/Button';
 
 import RecordForm from '@/components/RecordForm/RecordForm';
 import RecordList from '@/components/RecordList/RecordList';
 import Charts from '@/components/Charts';
 import Profile from '@/components/Profile';
 
-import { useAuth } from '@/hooks/useAuth';
+import { useAuth } from '@/shared/hooks/useAuth';
 
 import styles from './page.module.scss';
 

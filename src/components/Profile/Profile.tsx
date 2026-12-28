@@ -5,14 +5,14 @@ import { useTheme } from 'next-themes';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import Loading from '@/components/shared/Loading/Loading';
-import Empty from '@/components/shared/Empty/Empty';
-import { ConfirmToast } from '@/components/shared/ConfirmToast/ConfirmToast';
+import Empty from '@/shared/components/Empty/Empty';
+import Loading from '@/shared/components/Loading/Loading';
+import { ConfirmToast } from '@/shared/components/ConfirmToast/ConfirmToast';
 
-import { useAuth } from '@/hooks/useAuth';
-import { useProfile } from '@/hooks/useProfile';
-import { useRecords } from '@/hooks/useRecords';
-import { useSubscription } from '@/hooks/useSubscription';
+import { useAuth } from '@/shared/hooks/useAuth';
+import { useProfile } from '@/shared/hooks/useProfile';
+import { useRecords } from '@/shared/hooks/useRecords';
+import { useSubscription } from '@/shared/hooks/useSubscription';
 
 import CharacterView from './components/CharacterView/CharacterView';
 import ProfileEdit from './components/ProfileEdit/ProfileEdit';

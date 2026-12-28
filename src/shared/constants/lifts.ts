@@ -1,4 +1,4 @@
-import type { StrengthRecord, WeightField } from '@/types/record';
+import type { StrengthRecord, WeightField } from '@/shared/types/record';
 
 type LiftDefinition = {
   key: WeightField;
