@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 
 import { supabase } from '@/lib/client/supabase';
 
-import { StrengthRecord } from '@/types/record';
+import { StrengthRecord } from '@/shared/types/record';
 
 export function useRecords(userId: string | null | undefined = null) {
   const queryClient = useQueryClient();

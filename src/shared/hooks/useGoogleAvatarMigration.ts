@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { User } from '@supabase/supabase-js';
 
-import { useProfile } from '@/hooks/useProfile';
+import { useProfile } from '@/shared/hooks/useProfile';
 import { migrateGoogleAvatar } from '@/lib/client/migrateGoogleAvatar';
 
 const MAX_RETRIES = 5;

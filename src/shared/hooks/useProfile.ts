@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { supabase } from '@/lib/client/supabase';
 
-import type { ProfileData } from '@/types/profile';
+import type { ProfileData } from '@/shared/types/profile';
 
 export function useProfile(userId: string | undefined) {
   return useQuery({
