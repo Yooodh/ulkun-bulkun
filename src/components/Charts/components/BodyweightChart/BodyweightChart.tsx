@@ -27,6 +27,10 @@ import ChartTooltip from '../ChartTooltip/ChartTooltip';
 
 import { useBestRecords } from '../../hooks/useBestRecords';
 
+import {
+  buildBodyweightChartData,
+  type BodyweightChartDataItem as ChartDataItem,
+} from './utils/bodyweightChartUtils';
 import { calculateAge } from '../../utils/chartDateUtils';
 
 import {
@@ -45,16 +49,6 @@ type BodyweightChartProps = {
   userId?: string;
   isActive?: boolean;
   onHasDataChange?: (hasData: boolean) => void;
-};
-
-type ChartDataItem = {
-  subject: LiftSubject;
-  ratio: number;
-  my1RM: number;
-  standard: number;
-  standardKg: number;
-  score: number;
-  fullMark: number;
 };
 
 const CustomTooltip = ({
@@ -138,43 +132,11 @@ export default function BodyweightChart({
 
   const { bestRecords, hasBigThree } = useBestRecords(records);
 
-  const chartData: ChartDataItem[] = useMemo(() => {
-    if (!bestRecords || !bodyweight || !gender || !ageBracket) return [];
-
-    const items: { subject: LiftSubject; my1RM: number }[] = LIFTS.map(
-      (lift) => ({
-        subject: lift.shortLabel,
-        my1RM: bestRecords[lift.key],
-      }),
-    );
-
-    return items.map((item) => {
-      const ratio =
-        item.my1RM > 0 ? Math.round((item.my1RM / bodyweight) * 100) / 100 : 0;
-
-      // 체중/연령대 보간 + 연령 보정
-      const standardKg = getStandardKg(
-        gender,
-        item.subject,
-        ageBracket,
-        bodyweight,
-      );
-      const standard =
-        standardKg > 0 ? Math.round((standardKg / bodyweight) * 100) / 100 : 0;
-      const score =
-        standardKg > 0 ? Math.round((item.my1RM / standardKg) * 1000) / 10 : 0;
-
-      return {
-        subject: item.subject,
-        ratio,
-        my1RM: item.my1RM,
-        standard,
-        standardKg,
-        score: Math.min(score, 200),
-        fullMark: 150,
-      };
-    });
-  }, [bestRecords, bodyweight, gender, ageBracket]);
+  const chartData = useMemo(
+    () =>
+      buildBodyweightChartData({ bestRecords, bodyweight, gender, ageBracket }),
+    [bestRecords, bodyweight, gender, ageBracket],
+  );
 
   const hasEnoughData = hasBigThree && !!bodyweight && !!gender && !!ageBracket;
 
