@@ -1,0 +1,36 @@
+@use '../../../../../../styles' as *;
+
+.bodyweightBadge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+  border-radius: 50px;
+  padding: 4px 14px;
+  margin-bottom: 4px;
+
+  .badgeItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badgeDivider {
+    width: 1px;
+    height: 12px;
+    background: color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+
+  .badgeLabel {
+    @include font-sm;
+    color: var(--color-text-muted);
+  }
+
+  .badgeValue {
+    @include font-sm;
+    font-weight: $font-bold;
+    color: var(--color-primary);
+  }
+}
