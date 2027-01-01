@@ -1,0 +1,55 @@
+@use '../../../../../../styles' as *;
+
+.summary {
+display: flex;
+gap: 12px;
+margin-top: 20px;
+
+@media (max-width: 768px) {
+  flex-direction: column;
+}
+
+.summaryItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: $radius-main;
+  padding: 12px 14px;
+
+  &.strong {
+    background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    box-shadow: 0 4px 0 0
+      color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+
+  &.weak {
+    background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+    box-shadow: 0 4px 0 0
+      color-mix(in srgb, var(--color-danger) 25%, transparent);
+  }
+
+  .summaryIcon {
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .summaryLabel {
+    @include font-body;
+    color: var(--color-text-muted);
+    margin: 0 0 2px 0;
+  }
+
+  .summaryValue {
+    @include font-md-title;
+    font-weight: $font-bold;
+    color: var(--color-text-primary);
+    margin: 0;
+
+    span {
+      font-weight: $font-medium;
+      color: var(--color-text-muted);
+    }
+  }
+}
+}

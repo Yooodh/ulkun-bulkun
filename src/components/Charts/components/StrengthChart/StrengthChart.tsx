@@ -9,13 +9,16 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
-import { InfoIcon } from 'lucide-react';
 
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useProfile } from '@/shared/hooks/useProfile';
 import { useRecords } from '@/shared/hooks/useRecords';
 
 import { LIFTS } from '@/shared/constants/lifts';
+
+import StrengthChartInfo from './components/StrengthChartInfo/StrengthChartInfo';
+import StrengthChartScoreList from './components/StrengthChartScoreList/StrengthChartScoreList';
+import StrengthChartSummary from './components/StrengthChartSummary/StrengthChartSummary';
 
 import ChartState from '../ChartState/ChartState';
 import ChartTooltip from '../ChartTooltip/ChartTooltip';
@@ -144,40 +147,7 @@ export default function StrengthChart({
 
   return (
     <div className={styles.container}>
-      <div className={styles.subtitleRow}>
-        <p className={styles.subtitle}>
-          스쿼트 최고 추정 1RM 기준 파워리프팅 권장 비율 대비 수치
-        </p>
-
-        <div className={styles.infoWrapper}>
-          <InfoIcon size={15} className={styles.infoIcon} />
-          <div className={styles.infoTooltip}>
-            <p className={styles.infoTitle}>지표 계산 방식</p>
-            <ul className={styles.infoList}>
-              <li>
-                <span>스쿼트</span>
-                <strong>기준 (1.0)</strong>
-              </li>
-              <li>
-                <span>데드리프트</span>
-                <strong>x 1.2</strong>
-              </li>
-              <li>
-                <span>벤치프레스</span>
-                <strong>x 0.75</strong>
-              </li>
-              <li>
-                <span>OHP</span>
-                <strong>x 0.5</strong>
-              </li>
-            </ul>
-            <p className={styles.infoDesc}>
-              전체 기록 중 종목별 최고 추정 1RM을 기준으로 비교해요. 공식 기준은
-              아니며 밸런스 참고용 지표입니다.
-            </p>
-          </div>
-        </div>
-      </div>
+      <StrengthChartInfo />
 
       <div className={styles.contentWrapper}>
         <ChartState
@@ -263,62 +233,8 @@ export default function StrengthChart({
             )}
           </div>
 
-          <div className={styles.scoreList}>
-            {chartData.map((item) => {
-              const isOver = item.score >= 100;
-              const barWidth = Math.min(item.score, 150);
-
-              return (
-                <div key={item.subject} className={styles.scoreItem}>
-                  <span
-                    className={styles.scoreLabel}
-                    style={{ color: getLiftColor(item.subject as LiftSubject) }}
-                  >
-                    {item.subject}
-                  </span>
-
-                  <div className={styles.barWrapper}>
-                    <div
-                      className={`${styles.bar} ${isOver ? styles.over : styles.under}`}
-                      style={{ width: `${(barWidth / 150) * 100}%` }}
-                    />
-                    <div className={styles.baseline} />
-                  </div>
-
-                  <span
-                    className={`${styles.scoreValue} ${isOver ? styles.valueOver : styles.valueUnder}`}
-                  >
-                    {item.score.toFixed(1)}%
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          {strongest && weakest && strongest.subject !== weakest.subject && (
-            <div className={styles.summary}>
-              <div className={`${styles.summaryItem} ${styles.strong}`}>
-                <span className={styles.summaryIcon}>💪</span>
-                <div>
-                  <p className={styles.summaryLabel}>강점</p>
-                  <p className={styles.summaryValue}>
-                    {strongest.subject}{' '}
-                    <span>({strongest.score.toFixed(1)}%)</span>
-                  </p>
-                </div>
-              </div>
-
-              <div className={`${styles.summaryItem} ${styles.weak}`}>
-                <span className={styles.summaryIcon}>🎯</span>
-                <div>
-                  <p className={styles.summaryLabel}>보완 필요</p>
-                  <p className={styles.summaryValue}>
-                    {weakest.subject} <span>({weakest.score.toFixed(1)}%)</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+          <StrengthChartScoreList items={chartData} />
+          <StrengthChartSummary strongest={strongest} weakest={weakest} />
         </ChartState>
       </div>
     </div>
