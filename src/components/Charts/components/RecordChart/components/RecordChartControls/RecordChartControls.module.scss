@@ -1,0 +1,201 @@
+@use '../../../../../../styles' as *;
+
+.btnGroup {
+  display: flex;
+  gap: 10px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  flex-wrap: nowrap;
+
+  @media (max-width: 768px) {
+    gap: 8px;
+  }
+}
+
+.viewControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+
+.rmToggleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rangeControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  order: -1;
+
+  @media (max-width: 768px) {
+    display: contents;
+
+    > div:first-child {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+    }
+  }
+}
+
+.dateRange {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  input {
+    @include font-sm;
+    min-height: 34px;
+    min-width: 0;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 8px;
+    padding: 4px 8px;
+    color: var(--color-text-primary);
+    background: var(--color-bg-primary);
+  }
+
+  input {
+    width: 116px;
+    max-width: 34vw;
+    border-width: 3px;
+
+    @media (min-width: 769px) {
+      width: 132px;
+      max-width: none;
+    }
+  }
+}
+
+.applyDateButton {
+  flex-shrink: 0;
+}
+
+.dateRangeRow {
+  display: flex;
+  margin: 0;
+
+  @media (max-width: 768px) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rmToggleWrapper {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
+.rmToggle {
+  display: flex;
+  gap: 0;
+  border: 3px solid var(--color-border-primary);
+  border-radius: $radius-main;
+  overflow: hidden;
+  width: fit-content;
+
+  .rmToggleBtn {
+    padding: 4px 12px;
+    @include font-body;
+    color: var(--color-text-muted);
+    background: var(--color-bg-primary);
+    border: none;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:first-child {
+      border-right: 3px solid var(--color-border-primary);
+    }
+
+    &.rmActive {
+      background: var(--color-primary);
+      color: $white;
+    }
+  }
+}
+
+.infoWrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+
+  &:hover .infoTooltip {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .infoIcon {
+    color: var(--color-primary);
+    cursor: default;
+    display: flex;
+    align-items: center;
+  }
+
+  .infoTooltip {
+    @include font-sm;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 18px);
+    transform: translateY(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: $transition-base;
+    background: var(--color-bg-primary);
+    border: 3px solid var(--color-border-primary);
+    border-radius: $radius-main;
+    padding: 12px 14px;
+    width: min(220px, calc(100vw - 32px));
+    z-index: 1;
+
+    .infoTitle {
+      color: var(--color-text-primary);
+      font-weight: $font-bold;
+      margin: 0 0 6px 0;
+    }
+
+    .infoFormula {
+      color: var(--color-primary);
+      background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin: 0 0 6px 0;
+    }
+
+    .infoDesc {
+      color: var(--color-text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+}
+
+.partBtn {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:hover:not(:disabled):not([aria-pressed='true']) {
+    color: var(--active-color);
+  }
+}
+

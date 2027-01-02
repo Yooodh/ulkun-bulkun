@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import {
-  InfoIcon,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
@@ -24,9 +23,6 @@ import type {
   ValueType,
 } from 'recharts/types/component/DefaultTooltipContent';
 
-import Button from '@/shared/components/Button/Button';
-import DropdownSelect from '@/shared/components/DropdownSelect/DropdownSelect';
-
 import { useAuth } from '@/shared/hooks/useAuth';
 import { useRecords } from '@/shared/hooks/useRecords';
 import { useProfile } from '@/shared/hooks/useProfile';
@@ -39,18 +35,17 @@ import {
 
 import { LIFTS } from '@/shared/constants/lifts';
 
+import RecordChartControls from './components/RecordChartControls/RecordChartControls';
+
 import ChartState from '../ChartState/ChartState';
 
-import {
-  RANGE_OPTIONS,
-  useRecordChartRange,
-} from '../../hooks/useRecordChartRange';
+import { useRecordChartRange } from '../../hooks/useRecordChartRange';
 
 import {
   buildRecordChartData,
   getLift1RmKey,
   type ChartDataPoint,
-  type ChartSeriesKey,
+  type ChartPart,
 } from './utils/recordChartUtils';
 
 import { COLORS } from '../../constants/strengthStandards';
@@ -61,13 +56,6 @@ type RecordChartProps = {
   userId?: string;
   isActive?: boolean;
   onHasDataChange?: (hasData: boolean) => void;
-};
-
-type ChartPart = {
-  key: ChartSeriesKey;
-  rmKey: keyof ChartDataPoint;
-  label: string;
-  color: string;
 };
 
 const PARTS: ChartPart[] = [
@@ -151,18 +139,8 @@ export default function RecordChart({
   const rangeControls = useRecordChartRange(chartData);
   const {
     range,
-    rangePreset,
-    isDatePickerOpen,
-    customStart,
-    setCustomStart,
-    customEnd,
-    setCustomEnd,
     isGestureActive,
     visibleData,
-    activeRangeLabel,
-    maxSelectableDate,
-    setPresetRange,
-    applyCustomRange,
     shiftRange,
     jumpRange,
     handleTouchStart,
@@ -194,110 +172,14 @@ export default function RecordChart({
   return (
     <div className={styles.container}>
       {!isPageLoading && records.length >= 2 && (
-        <>
-          <div className={styles.btnGroup}>
-            {PARTS.map((part) => {
-              const isSelected = activePart.key === part.key;
-              return (
-                <Button
-                  type='button'
-                  key={part.key}
-                  variant='toggle'
-                  size='md'
-                  shape='round'
-                  active={isSelected}
-                  onClick={() => setActivePart(part)}
-                  className={styles.partBtn}
-                  style={
-                    { '--active-color': part.color } as React.CSSProperties
-                  }
-                >
-                  {part.label}
-                </Button>
-              );
-            })}
-          </div>
-
-          <div className={styles.viewControls}>
-            <div className={styles.rmToggleWrapper}>
-              <div className={styles.rmToggle}>
-                <button
-                  type='button'
-                  aria-pressed={!show1RM}
-                  className={`${styles.rmToggleBtn} ${!show1RM ? styles.rmActive : ''}`}
-                  onClick={() => setShow1RM(false)}
-                >
-                  실제 무게
-                </button>
-                <button
-                  type='button'
-                  aria-pressed={show1RM}
-                  className={`${styles.rmToggleBtn} ${show1RM ? styles.rmActive : ''}`}
-                  onClick={() => setShow1RM(true)}
-                >
-                  추정 1RM
-                </button>
-              </div>
-              {show1RM && (
-                <div className={styles.infoWrapper}>
-                  <InfoIcon className={styles.infoIcon} size={16} />
-                  <div className={styles.infoTooltip}>
-                    <p className={styles.infoTitle}>추정 1RM 계산 방식</p>
-                    <p className={styles.infoFormula}>
-                      1RM = 무게 x (1 + 횟수 / 30)
-                    </p>
-                    <p className={styles.infoDesc}>
-                      Epley 공식을 사용하며 1회 수행 시 입력 무게가 그대로
-                      적용됩니다.
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
-            <div className={styles.rangeControls}>
-              <DropdownSelect
-                value={rangePreset}
-                options={RANGE_OPTIONS.map(({ key, label }) => ({
-                  value: key,
-                  label,
-                }))}
-                onChange={setPresetRange}
-                ariaLabel='차트 기간 선택'
-                displayLabel={activeRangeLabel}
-              />
-              {isDatePickerOpen && (
-                <div className={styles.dateRangeRow}>
-                  <div className={styles.dateRange}>
-                    <input
-                      aria-label='시작일'
-                      type='date'
-                      max={maxSelectableDate}
-                      value={customStart}
-                      onChange={(event) => setCustomStart(event.target.value)}
-                    />
-                    <span>—</span>
-                    <input
-                      aria-label='종료일'
-                      type='date'
-                      max={maxSelectableDate}
-                      value={customEnd}
-                      onChange={(event) => setCustomEnd(event.target.value)}
-                    />
-                    <Button
-                      type='button'
-                      variant='blue'
-                      size='sm'
-                      className={styles.applyDateButton}
-                      onClick={applyCustomRange}
-                    >
-                      적용
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </>
+        <RecordChartControls
+          parts={PARTS}
+          activePart={activePart}
+          onPartChange={setActivePart}
+          show1RM={show1RM}
+          onShow1RMChange={setShow1RM}
+          rangeControls={rangeControls}
+        />
       )}
 
       <div className={styles.contentWrapper}>

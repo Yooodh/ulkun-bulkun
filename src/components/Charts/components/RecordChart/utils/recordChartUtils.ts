@@ -20,6 +20,13 @@ export type ChartDataPoint = StrengthRecord & {
 
 export type ChartSeriesKey = WeightField | 'total_weight';
 
+export type ChartPart = {
+  key: ChartSeriesKey;
+  rmKey: keyof ChartDataPoint;
+  label: string;
+  color: string;
+};
+
 type Lift1RmKey = Extract<keyof ChartDataPoint, `${WeightField}_1rm`>;
 
 export const getLift1RmKey = (key: WeightField): Lift1RmKey =>
